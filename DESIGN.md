@@ -1,8 +1,9 @@
 # DESIGN.md — Biscuit and the Lantern Festival
 
-> Status: **Phase 3c built (Meadow Hills), awaiting tablet test.** Phases 2,
-> 3a and 3b (Village, Seaside Cliffs, Sky Islands) were tested on a tablet
-> and approved.
+> Status: **Phases 3d and 3e built (Under the Hills, the Night Garden and a
+> first version of the finale), awaiting tablet test.** All six areas are now
+> playable start to finish. Phase 4 (Festival Scrapbook, finale and menu
+> polish, extra surprises, performance pass) remains.
 > Phase 1 design approved 2026-12-12, including every item then marked
 >; those are now decisions (section 12).
 > This file is the source of truth for the game. Read it at the start of every
@@ -162,7 +163,13 @@ a location can be done in any order unless noted.
 - **Puzzles:** Track Builder (math) and Station Signs (phonics).
 - **Reward:** Tunnel opens to the Night Garden.
 - **Click surprises:** worm that waves hello, stalactite that plinks a tune,
-  glowing mushrooms, Moe's snoring grandpa.
+  glowing mushrooms, Moe's snoring grandpa. Built extra: the mine cart.
+- **As built:** the muffin is given on the Hillside (Phase 3c), so the tunnel
+  leads straight into Moe's Burrow. The burrow is nearly black (only eyes
+  show) until the Lantern is dragged onto the hook on the beam. The right
+  arrow then leads to the Tunnel Station: tap the rails for Track Builder and
+  the hanging sign for Station Signs, in either order. When both are done Moe
+  digs through the rubble and the tunnel to the Night Garden opens.
 
 ### 4.6 The Night Garden (finale) — Fennimore
 
@@ -172,6 +179,14 @@ a location can be done in any order unless noted.
   mini-puzzle is solved.
 - **Finale:** Pip, Clementine, Ollie, Rosie, Bea and Moe arrive, the lantern
   boats float in, short celebration animation.
+- **As built:** one screen (the Garden Gate was folded into it; the tunnel
+  mouth is at its left edge). Fennimore talks automatically; tapping the
+  flowers starts Glow Flowers. When it is solved the flowers bloom, then the
+  scene wipes to the festival: the lantern strings and boats are lit, all
+  six friends are there, each says a line, lanterns float up, and a
+  "The End" card closes it. Afterwards the garden stays in festival mode and
+  everything in the world can be revisited. Surprises: moon, owl, frog.
+  The finale is a first version; Phase 4 polishes it.
 - **Post-game:** Festival Scrapbook on the title screen replays any puzzle.
 
 ## 5. Quest and item dependency chart
@@ -332,13 +347,18 @@ addition and subtraction, place value, comparing, money, time.
   the green sign to check. Tier 3 removes the numbers from the clock face.
 - **Bee Count:** tap each bee (or group of 2, 5 or 10) to send it into the
   hive and hear the count; then tap the matching number out of three.
-- **Track Builder:** drag tens rods and ones cubes onto a track to match the
-  target number; compare rounds ask "which tunnel is longer?"
-- **Station Signs:** drag a letter tile (or digraph tile) into the gap; the
-  sign reads itself aloud as built. Tier 3: the sign shows a picture and
-  `c_ke`-style frame plus a "magic e" variant (cap → cape).
-- **Glow Flowers:** each flower opens a single-round version of an earlier
-  puzzle type inside a petal-shaped panel.
+- **Track Builder:** five rounds: build, build, compare, build, compare. Build:
+  tap the long rod (ten) and the small cube (one) to make the number on the
+  sign, tap the built track to take a piece back, then the green button.
+  Compare: two tracks drawn from rods and cubes; tap the longer / shorter
+  (Tier 3: the number that is more / less, e.g. 47 and 74).
+- **Station Signs:** a sign with a picture and its word with a gap; the word
+  is spoken. Drag one of three tiles (four at step 3) into the gap; the
+  finished sign reads itself aloud. Tier 1 missing short vowel, Tier 2
+  missing digraph (sh, ch, th), Tier 3 the vowel in a silent-e word (c_ke).
+- **Glow Flowers:** six quick "tap one of three" questions, mixed: which
+  picture rhymes; what number the counting fireflies say next; read a card
+  and tap that flower; how many petals in all.
 
 ### 6.4 Content banks (`/data`)
 
@@ -412,8 +432,11 @@ an outer `<g>`.
 - Scene change: Biscuit hops to the edge → circle wipe closes on Biscuit →
   opens on the new scene.
 - Balloon fast travel (after Cloud Map): a balloon button, top left, in scenes
-  marked `outdoor`; the map lists areas from `data/areas.js` and opens those
-  with a `visited_<area>` flag.
+  marked `outdoor`. It opens a picture map of the world (coast, cloud layer,
+  hills, the night corner of the garden) with each area drawn at its `map`
+  position from `data/areas.js`, the quest route as a dotted line, and a
+  little balloon at the current area that flies to the one tapped. Areas
+  without a `visited_<area>` flag are hidden under a cloud.
 - Idle nudge: after 15 s without input, the next relevant hotspot glows
   gently. After 30 s, Biscuit says one spoken nudge. The clock restarts on
   every touch and when speech ends, never fires while anything is being said
@@ -434,6 +457,11 @@ an outer `<g>`.
 - **Generated lines** (e.g. "Which picture rhymes with *boat*?") are built from
   a carrier phrase ID plus word clip IDs (`word_boat`), played in sequence, so
   recordings can cover generated content too.
+- **Voice-line list:** `voice-list.html` builds the complete list of files
+  (file name, speaker, text) live from the data modules and offers a CSV
+  download; `voice-lines.csv` is a snapshot. Single words, numbers and letter
+  sounds default to Biscuit's voice; a clip in a character folder
+  (`audio/clementine/word_bug.mp3`) is used when that character says it.
 - **Letter sounds** have IDs `ph_s`, `ph_sh`, … and are produced, in order of
   preference, by (1) a recording `audio/ph_<sound>.mp3`; (2) a sound
   synthesized in the browser for the ones text-to-speech cannot say: the
@@ -604,3 +632,9 @@ Open risks to check on real tablets:
   Jar and Carrot Muffin, the honey errand back to the village.
 - 2026-12-13 — Rolly redrawn as a three-slot item bar (items used to sit above
   the wagon and looked cluttered against the scene).
+- 2026-12-13 — Phase 3c tablet-tested and approved. Balloon menu redrawn as a
+  picture map of the world.
+- 2026-12-13 — Phases 3d and 3e built: Under the Hills (Moe's Burrow, Tunnel
+  Station; Track Builder, Station Signs), the Night Garden (Fennimore; Glow
+  Flowers) and a first version of the festival finale. Added the voice-line
+  list (voice-list.html, voice-lines.csv) and per-character clip folders.

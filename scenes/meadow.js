@@ -5,16 +5,12 @@ import { sfx } from '../engine/sfx.js';
 import { stage } from '../engine/stage.js';
 import { flag, setFlag } from '../engine/quests.js';
 import { addItem, removeItem, hasItem } from '../engine/inventory.js';
-import { showCard } from '../engine/ui.js';
 import { ROSIE } from '../characters/rosie.js';
 import { MOE } from '../characters/moe.js';
 import { O, st, cloud, tuft, maple } from './parts.js';
 
 const quip = (game, id, chance = 0.34) => { if (!game.busy && Math.random() < chance) game.run(() => game.say(id)); };
 const flower = (x, y, c) => `<path d="M${x} ${y}v-22" stroke="#4f9d52" stroke-width="5" stroke-linecap="round"/><circle cx="${x}" cy="${y - 28}" r="10" fill="${c}" stroke="${O}" stroke-width="2.500"/><circle cx="${x}" cy="${y - 28}" r="4" fill="#fffaf0"/>`;
-const UNDER_CARD = `<path d="M0 180q100-120 200 0z" fill="#8fd16f" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
-  <path d="M64 180v-44q0-36 36-36t36 36v44z" fill="#2a2030" stroke="${O}" stroke-width="5" stroke-linejoin="round"/><circle cx="100" cy="142" r="22" fill="url(#glowGold)"/><rect x="92" y="130" width="16" height="24" rx="5" fill="#ffe9a0" stroke="${O}" stroke-width="3"/>
-  <text x="100" y="222" text-anchor="middle" font-size="30" fill="${O}">More coming soon!</text>`;
 
 // =====================================================================
 //  Quest logic
@@ -264,7 +260,7 @@ const hillside = {
     { id: 'dandelion', rect: [88, 516, 84, 130], surprise: dandelionSurprise },
     { id: 'moe', rect: [624, 464, 152, 196], walkX: 540, when: () => !flag('muffinGiven'), do: (game) => game.say(['moe_sleep', 'biscuit_moe_hungry']), accepts: { muffin: giveMuffin } },
     { id: 'moeAwake', rect: [792, 464, 150, 196], walkX: 720, when: () => flag('muffinGiven'), say: 'moe_after' },
-    { id: 'tunnel', rect: [650, 470, 100, 100], arrow: 'up', walkX: 700, when: () => flag('muffinGiven'), do: () => showCard(UNDER_CARD, 'biscuit_under_soon') },
+    { id: 'tunnel', rect: [650, 470, 100, 100], arrow: 'up', walkX: 700, when: () => flag('muffinGiven'), goto: 'burrow' },
     { id: 'toMeadow', rect: [8, 572, 100, 90], arrow: 'left', walkX: 46, goto: 'meadow' },
   ],
   next() {

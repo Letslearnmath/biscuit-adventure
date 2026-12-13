@@ -45,7 +45,6 @@ export default {
   moe_wake_02: ['moe', "Thank you, Biscuit. Now I've got my strength back. But the tunnel to the Night Garden caved in, and it's as dark as dirt in there."],
   moe_wake_03: ['moe', 'Come inside. I could use a helper.'],
   moe_after: ['moe', "Come on in when you're ready."],
-  biscuit_under_soon: ['biscuit', 'That is the end of our adventure so far. Under the Hills is coming soon! Until then, we can keep exploring.'],
 
   // ---- Open Sign ----
   os_intro: ['biscuit', 'Clock time!'],

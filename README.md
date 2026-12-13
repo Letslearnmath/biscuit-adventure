@@ -4,12 +4,14 @@ An original point-and-click learning adventure for tablets, for children ages 5�
 (K–2 phonics, reading and math). Plain HTML, CSS and JavaScript modules — no build
 step, no dependencies, works offline once installed.
 
-**Current build: Phase 3c** — four of the six areas: Maple Hollow Village
-(Pip, Bea; Mail Sort, House Numbers, Bee Count), Seaside Cliffs (Captain
-Clementine; Stair Steps, Signal Light), Sky Islands (Ollie; Sandbag Balance,
-Cloud Map, balloon fast travel) and Meadow Hills (Rosie, Moe; Open Sign,
-Recipe Cards, Make Change). Moe's tunnel shows a "More coming soon!" card
-until Under the Hills is built. See `DESIGN.md` for the full plan.
+**Current build: all six areas, playable from the title screen to "The End".**
+Maple Hollow Village (Pip, Bea; Mail Sort, House Numbers, Bee Count), Seaside
+Cliffs (Captain Clementine; Stair Steps, Signal Light), Sky Islands (Ollie;
+Sandbag Balance, Cloud Map, balloon map), Meadow Hills (Rosie; Open Sign,
+Recipe Cards, Make Change), Under the Hills (Moe; Track Builder, Station
+Signs) and the Night Garden (Fennimore; Glow Flowers, the festival finale).
+Still to come (Phase 4): the Festival Scrapbook, finale polish and a
+performance pass. See `DESIGN.md` for the full plan.
 
 ## Run it on your computer
 
@@ -33,7 +35,7 @@ Then open <http://localhost:8000/>. Any static server works.
 All paths are relative, so it works from the `/<repo-name>/` sub-path.
 
 **When you publish a change,** bump `VERSION` at the top of `sw.js` (for example
-`v5-meadow` → `v6-under`). Tablets that already installed the game pick up the
+`v6-garden` → `v7-polish`). Tablets that already installed the game pick up the
 new version the next time they open it while online (it may take one more
 launch to appear).
 
@@ -61,6 +63,21 @@ the device.
 
 Every spoken line has an ID. Put an MP3 named `<id>.mp3` in `/audio/` and the
 game plays it instead of text-to-speech — no code changes.
+
+**The full list of files, with the text for each, is in `voice-lines.csv`**
+(file, speaker, kind, text, notes). Open `voice-list.html` on the running
+site for a version that is always up to date, with a CSV download.
+
+- Whole lines are one file each and sound best.
+- Sentences that change (a word, a number or a price in the middle) are
+  stitched from a "phrase" clip plus word and number clips, so they will sound
+  a little more clipped than whole lines. Generate phrase clips with the
+  intonation of an unfinished sentence.
+- Words, numbers and letter sounds are in Biscuit's voice by default. Signal
+  Light is spoken by Clementine; to give her her own versions, put them in
+  `audio/clementine/` (the list marks these as optional).
+- After adding files to an installed tablet copy, open the game once online
+  so the new clips are saved for offline play.
 
 | Kind | File name | Where the IDs are |
 |---|---|---|
@@ -98,6 +115,19 @@ logic), its puzzle modules and a dialogue file; register them in
 
 **Adding a word:** add it to `data/words.js` and draw its picture in
 `data/pictures.js`.
+
+## What to test on the tablet (Under the Hills and the Night Garden)
+
+- The balloon button now opens a picture map; tap a place to fly there.
+- From the Hillside, go into Moe's tunnel (or grown-ups' menu → Jump to an
+  area → Under the Hills). The burrow is dark: drag the lantern from the
+  wagon onto the dashed ring on the beam.
+- Right arrow to the station: tap the rails (Track Builder) and the hanging
+  sign (Station Signs). Moe then digs through to the Night Garden.
+- In the garden, tap the flowers for Glow Flowers. Solving it starts the
+  festival finale and "The End" card.
+- Surprises: worm, Grandpa Mole (burrow); dripping stalactites, mushrooms,
+  mine cart (station); moon, owl, frog (garden).
 
 ## What to test on the tablet (Phase 3c: Meadow Hills)
 

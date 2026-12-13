@@ -2,13 +2,14 @@
 // Strategy: pre-cache the whole app on install, then serve from cache first
 // and refresh each file in the background (updates show on the next launch).
 // When you add a new file (scene, puzzle, data), add it to SHELL and bump VERSION.
-const VERSION = 'v5-meadow';
+const VERSION = 'v6-garden';
 const CACHE = 'biscuit-' + VERSION;
 const SHELL = [
   './',
   'characters/bea.js',
   'characters/biscuit.js',
   'characters/clementine.js',
+  'characters/fennimore.js',
   'characters/moe.js',
   'characters/ollie.js',
   'characters/pip.js',
@@ -17,8 +18,10 @@ const SHELL = [
   'data/areas.js',
   'data/dialogue/cliffs.js',
   'data/dialogue/common.js',
+  'data/dialogue/garden.js',
   'data/dialogue/meadow.js',
   'data/dialogue/sky.js',
+  'data/dialogue/under.js',
   'data/dialogue/village.js',
   'data/foods.js',
   'data/items.js',
@@ -52,6 +55,7 @@ const SHELL = [
   'manifest.json',
   'puzzles/beeCount.js',
   'puzzles/cloudMap.js',
+  'puzzles/glowFlowers.js',
   'puzzles/houseNumbers.js',
   'puzzles/mailSort.js',
   'puzzles/makeChange.js',
@@ -60,11 +64,15 @@ const SHELL = [
   'puzzles/sandbagBalance.js',
   'puzzles/signalLight.js',
   'puzzles/stairSteps.js',
+  'puzzles/stationSigns.js',
+  'puzzles/trackBuilder.js',
   'scenes/cliffs.js',
+  'scenes/garden.js',
   'scenes/meadow.js',
   'scenes/parts.js',
   'scenes/sky.js',
   'scenes/title.js',
+  'scenes/under.js',
   'scenes/village.js',
 ];
 

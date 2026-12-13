@@ -71,6 +71,8 @@ const SOUNDS = {
   baa() { for (let i = 0; i < 6; i++) tone(430 + (i % 2) * 34, i * 0.09, 0.1, { type: 'sawtooth', gain: 0.09 }); },
   honk() { tone(330, 0, 0.22, { type: 'square', gain: 0.1 }); tone(392, 0, 0.22, { type: 'square', gain: 0.1 }); tone(330, 0.3, 0.3, { type: 'square', gain: 0.1 }); tone(392, 0.3, 0.3, { type: 'square', gain: 0.1 }); },
   munch() { for (let i = 0; i < 4; i++) noise(i * 0.16, 0.08, { type: 'bandpass', f: 900, gain: 0.3 }); },
+  hoot() { tone(392, 0, 0.22, { gain: 0.14 }); tone(330, 0.3, 0.5, { to: 300, gain: 0.14 }); },
+  croak() { for (let i = 0; i < 5; i++) tone(150 + (i % 2) * 40, i * 0.07, 0.07, { type: 'square', gain: 0.07 }); },
   thud() { tone(140, 0, 0.14, { to: 60, gain: 0.4 }); },
   creak() { tone(220, 0, 0.3, { type: 'sawtooth', to: 330, gain: 0.05 }); },
   scale() { SCALE.forEach((f, i) => tone(f, i * 0.1, 0.25, { type: 'triangle', gain: 0.14 })); },

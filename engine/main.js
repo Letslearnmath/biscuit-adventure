@@ -20,11 +20,15 @@ import villageLines from '../data/dialogue/village.js';
 import cliffsLines from '../data/dialogue/cliffs.js';
 import skyLines from '../data/dialogue/sky.js';
 import meadowLines from '../data/dialogue/meadow.js';
+import underLines from '../data/dialogue/under.js';
+import gardenLines from '../data/dialogue/garden.js';
 import { title } from '../scenes/title.js';
 import villageScenes from '../scenes/village.js';
 import cliffsScenes from '../scenes/cliffs.js';
 import skyScenes from '../scenes/sky.js';
 import meadowScenes from '../scenes/meadow.js';
+import underScenes from '../scenes/under.js';
+import gardenScenes from '../scenes/garden.js';
 import mailSort from '../puzzles/mailSort.js';
 import houseNumbers from '../puzzles/houseNumbers.js';
 import stairSteps from '../puzzles/stairSteps.js';
@@ -35,14 +39,19 @@ import openSign from '../puzzles/openSign.js';
 import recipeCards from '../puzzles/recipeCards.js';
 import makeChange from '../puzzles/makeChange.js';
 import beeCount from '../puzzles/beeCount.js';
+import trackBuilder from '../puzzles/trackBuilder.js';
+import stationSigns from '../puzzles/stationSigns.js';
+import glowFlowers from '../puzzles/glowFlowers.js';
 
 registerLines(commonLines);
 registerLines(villageLines);
 registerLines(cliffsLines);
 registerLines(skyLines);
 registerLines(meadowLines);
-registerScenes({ title, ...villageScenes, ...cliffsScenes, ...skyScenes, ...meadowScenes });
-registerPuzzles([mailSort, houseNumbers, stairSteps, signalLight, sandbagBalance, cloudMap, openSign, recipeCards, makeChange, beeCount]);
+registerLines(underLines);
+registerLines(gardenLines);
+registerScenes({ title, ...villageScenes, ...cliffsScenes, ...skyScenes, ...meadowScenes, ...underScenes, ...gardenScenes });
+registerPuzzles([mailSort, houseNumbers, stairSteps, signalLight, sandbagBalance, cloudMap, openSign, recipeCards, makeChange, beeCount, trackBuilder, stationSigns, glowFlowers]);
 
 // ---- game context ----
 game.state = loadState();

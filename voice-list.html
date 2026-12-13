@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Voice lines — Biscuit and the Lantern Festival</title>
+<style>
+  body { font: 15px/1.4 system-ui, sans-serif; margin: 2em; color: #3a2412; background: #fffaf0; }
+  h1 { margin: 0 0 .2em; } button { font: inherit; padding: .5em 1em; margin: .6em .4em .6em 0; }
+  table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid #d9c7a8; padding: .3em .6em; text-align: left; vertical-align: top; }
+  th { background: #f6e2c0; position: sticky; top: 0; } td:first-child, td:nth-child(2) { white-space: nowrap; font-family: ui-monospace, monospace; font-size: 13px; }
+  .note { max-width: 60em; }
+</style>
+</head>
+<body>
+<h1>Voice lines</h1>
+<p class="note">Every spoken line in the game, built live from the game's own data, so it is always up to date.
+Save a recording as the file name shown, inside the <code>audio/</code> folder, and the game plays it instead of text-to-speech.
+"Say this" is the text to give your voice generator; "Spoken by" is the character.</p>
+<button id="csv">Download CSV</button> <span id="count"></span>
+<table id="t"><thead><tr><th>File (inside audio/)</th><th>Spoken by</th><th>Kind</th><th>Say this</th><th>Notes</th></tr></thead><tbody></tbody></table>
+<script type="module">
+// Uses only the data modules (no game engine), so it can run as a plain page.
+import common from './data/dialogue/common.js';
+import village from './data/dialogue/village.js';
+import cliffs from './data/dialogue/cliffs.js';
+import sky from './data/dialogue/sky.js';
+import meadow from './data/dialogue/meadow.js';
+import under from './data/dialogue/under.js';
+import garden from './data/dialogue/garden.js';
+import { WORDS, RHYMES, PHONEMES } from './data/words.js';
+import { FOODS } from './data/foods.js';
+
+const rows = [];
+const add = (file, who, kind, text, notes = '') => rows.push({ file, who, kind, text, notes });
+
+// 1. Whole lines and carrier phrases
+const areas = { common, village, cliffs, sky, meadow, under, garden };
+for (const [area, lines] of Object.entries(areas)) {
+  for (const [id, [who, text]] of Object.entries(lines)) {
+    const fragment = !/[.!?]$/.test(text) || /^[a-z]/.test(text);
+    add(`${id}.mp3`, who, fragment ? 'phrase (part of a sentence)' : 'line', text, fragment ? `${area}: joined with a word or number` : area);
+  }
+}
+
+// 2. Single words used inside generated sentences
+const words = new Set();
+WORDS.forEach((w) => words.add(w.w));
+RHYMES.forEach((f) => f.say.forEach((w) => words.add(w)));
+Object.values(FOODS).forEach((f) => { words.add(f.name); words.add(f.plural); if (f.color) words.add(f.color); });
+['red', 'blue', 'yellow', 'green', 'big', 'little', 'up', 'down', 'go', 'to', 'the', 'cloud', 'tree', 'star', 'kite', 'sun', 'past', 'then', 'first',   // Cloud Map
+  'add', 'and', 'one', 'two', 'three', 'four', 'five', 'chop', 'crush', 'fetch', 'mash', 'chill', 'fresh',                                           // Recipe Cards
+  'penny', 'pennies', 'nickel', 'nickels', 'dime', 'dimes', 'quarter', 'quarters',                                                                  // Make Change
+  'light', 'flower', 'by', 'pond', 'gate'].forEach((w) => words.add(w));                                                                            // Glow Flowers
+const clemWords = new Set([...RHYMES.flatMap((f) => [...f.pics, ...f.say]), ...WORDS.filter((w) => !w.tags.includes('silent-e')).map((w) => w.w)]);
+[...words].sort().forEach((w) => add(`word_${w}.mp3`, 'biscuit', 'word', w, clemWords.has(w) ? 'also used by Clementine' : ''));
+
+// 3. Numbers
+for (let n = 0; n <= 100; n++) add(`num_${n}.mp3`, 'biscuit', 'number', String(n));
+
+// 4. Letter sounds
+const hint = { a: 'short a, as in cat', e: 'short e, as in hen', i: 'short i, as in pig', o: 'short o, as in dog', u: 'short u, as in sun',
+  A: 'long a (the letter name), as in cake', E: 'long e (the letter name)', I: 'long i (the letter name), as in bike', O: 'long o (the letter name), as in rope', U: 'long u (the letter name), as in cube',
+  sh: 'as in ship', ch: 'as in chip', th: 'as in moth', ll: 'as in shell', ck: 'as in chick', ar: 'as in star', c: 'hard c, as in cat', x: 'ks, as in fox' };
+for (const p of Object.keys(PHONEMES)) add(`ph_${p}.mp3`, 'biscuit', 'letter sound', `/${p}/`, `just the sound, no "uh": ${hint[p] || `as in the start of a word with ${p}`}; also used by Clementine`);
+
+// 5. Clementine's own copies (optional): Signal Light is spoken by her
+[...clemWords].sort().forEach((w) => add(`clementine/word_${w}.mp3`, 'clementine', 'word (optional)', w, 'Signal Light; falls back to the Biscuit clip'));
+for (const p of Object.keys(PHONEMES)) if (p === p.toLowerCase()) add(`clementine/ph_${p}.mp3`, 'clementine', 'letter sound (optional)', `/${p}/`, 'Signal Light; falls back to the Biscuit clip');
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+document.querySelector('#t tbody').innerHTML = rows.map((r) => `<tr><td>${esc(r.file)}</td><td>${r.who}</td><td>${r.kind}</td><td>${esc(r.text)}</td><td>${esc(r.notes)}</td></tr>`).join('');
+document.querySelector('#count').textContent = `${rows.length} files`;
+const csv = () => ['file,speaker,kind,text,notes', ...rows.map((r) => [r.file, r.who, r.kind, r.text, r.notes].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','))].join('\r\n');
+window.voiceCsv = csv;
+document.querySelector('#csv').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv()], { type: 'text/csv' })); a.download = 'voice-lines.csv'; a.click(); };
+</script>
+</body>
+</html>

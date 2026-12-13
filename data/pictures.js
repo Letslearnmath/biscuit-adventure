@@ -33,6 +33,20 @@ export const PICS = {
   drum: `<path d="M20 18L44 40M80 18L56 40" stroke="#a8713f" stroke-width="5"/><path d="M16 46v30q0 12 34 12t34-12V46z" fill="#e2473b"/><path d="M16 50l12 30 12-28 10 34 10-34 12 28 12-30" fill="none" stroke="#f6c94a" stroke-width="3"/><ellipse cx="50" cy="46" rx="34" ry="11" fill="#f6e2c0"/>`,
   flag: `<path d="M20 8v86" stroke="#a8713f" stroke-width="6"/><path d="M22 14q16-10 32 0t32 0v36q-16 10-32 0t-32 0z" fill="#e2473b"/><circle cx="20" cy="8" r="5" fill="#f6c94a"/>`,
   star: `<path d="M50 8l12 28 30 3-22 20 7 30-27-16-27 16 7-30-22-20 30-3z" fill="#ffd54a"/>`,
+  // more digraph words
+  moth: `<path d="M48 28l-8-12M52 28l8-12" fill="none"/><path d="M50 30q-34-22-40 8q0 22 40 14zM50 30q34-22 40 8q0 22-40 14z" fill="#c9b458"/><path d="M50 52q-24 4-22 24q14 6 22-10zM50 52q24 4 22 24q-14 6-22-10z" fill="#e0cf7a"/><ellipse cx="50" cy="50" rx="6" ry="22" fill="#8a6238"/>`,
+  bath: `<path d="M72 46V26q0-10-10-10q-8 0-8 8" fill="none" stroke-width="4"/><circle cx="30" cy="40" r="7" fill="#d6f1ff"/><circle cx="45" cy="36" r="9" fill="#d6f1ff"/><circle cx="59" cy="41" r="6" fill="#d6f1ff"/><path d="M12 46h76v14q0 22-22 22H34q-22 0-22-22z" fill="#fffaf0"/><path d="M30 82l-4 9M70 82l4 9" fill="none" stroke-width="4"/>`,
+  chick: `<path d="M42 84v9M58 84v9" stroke="#ff9d4a" stroke-width="4"/><circle cx="50" cy="60" r="26" fill="#ffd54a"/><circle cx="50" cy="32" r="18" fill="#ffd54a"/><path d="M66 31l13 4-13 5z" fill="#ff9d4a"/>${dot(57, 28, 3)}<path d="M32 56q-8 8 0 16" fill="none"/>`,
+  shed: `<rect x="22" y="46" width="56" height="42" fill="#d9a066"/><path d="M12 48L50 18l38 30z" fill="#8a5a34"/><rect x="41" y="58" width="18" height="30" fill="#8a5a34"/><path d="M30 50v38M70 50v38" fill="none" stroke-width="2"/>`,
+  // silent-e words
+  cake: `<rect x="12" y="82" width="76" height="8" rx="3" fill="#b9c2cc"/><path d="M18 46h64v36H18z" fill="#f8c6d2"/><path d="M18 46v10q8 10 16 0t16 0 16 0 16 0V46z" fill="#fffaf0"/><path d="M50 46V28" fill="none" stroke-width="4"/><path d="M50 28q-6-7 0-14q6 7 0 14z" fill="#ffb347"/>`,
+  bike: `<circle cx="24" cy="66" r="17" fill="none" stroke-width="4"/><circle cx="76" cy="66" r="17" fill="none" stroke-width="4"/><path d="M24 66L40 38h24l12 28M40 38l14 28H24M64 38l-4-12h12M34 34h12" fill="none" stroke="#e2473b" stroke-width="5"/>`,
+  rope: `<path d="M80 34q12-12 4-26" fill="none" stroke="#c9a15a" stroke-width="9"/><ellipse cx="48" cy="68" rx="34" ry="14" fill="#e0bf7a"/><ellipse cx="48" cy="54" rx="34" ry="14" fill="#e0bf7a"/><ellipse cx="48" cy="40" rx="34" ry="14" fill="#e0bf7a"/><ellipse cx="48" cy="40" rx="16" ry="5" fill="#a8843f"/>`,
+  kite: `<path d="M50 86q-10 6 0 12" fill="none"/><path d="M50 6l28 34-28 46-28-46z" fill="#e2473b"/><path d="M50 6v80M22 40h56" fill="none" stroke-width="2.500"/>`,
+  cone: `<path d="M30 46l20 48 20-48z" fill="#e8b25a"/><path d="M36 58l20 10M34 50l28 12" fill="none" stroke-width="2"/><circle cx="50" cy="32" r="23" fill="#ff9ec4"/>`,
+  gate: `<path d="M22 40q28-24 56 0v46H22z" fill="#d9a066"/><path d="M36 30v56M50 26v60M64 30v56M22 62h56" fill="none" stroke-width="2.500"/><path d="M16 90V34M84 90V34" stroke="#8a5a34" stroke-width="8"/>`,
+  bone: `<path d="M30 42l40 16" stroke="#5a3a22" stroke-width="18"/><circle cx="24" cy="34" r="10" fill="#fff6e6"/><circle cx="20" cy="48" r="10" fill="#fff6e6"/><circle cx="80" cy="52" r="10" fill="#fff6e6"/><circle cx="76" cy="66" r="10" fill="#fff6e6"/><path d="M30 42l40 16" stroke="#fff6e6" stroke-width="12"/>`,
+  cube: `<path d="M22 38l28-15 28 15v34L50 88 22 72z" fill="#6aa9e8"/><path d="M22 38l28 15 28-15M50 53v35" fill="none"/>`,
 };
 
 /** SVG markup for a word's picture, top-left at (x,y), `size` units square. */

@@ -13,14 +13,20 @@ export const WORDS = [
   w('pot', 'p o t', 'cvc'), w('web', 'w e b', 'cvc'), w('van', 'v a n', 'cvc'), w('bus', 'b u s', 'cvc'),
   // digraphs and blends
   w('shell', 'sh e ll', 'digraph'), w('chip', 'ch i p', 'digraph'), w('fish', 'f i sh', 'digraph'), w('ship', 'sh i p', 'digraph'),
+  w('moth', 'm o th', 'digraph'), w('bath', 'b a th', 'digraph'), w('chick', 'ch i ck', 'digraph'), w('shed', 'sh e d', 'digraph'),
   w('frog', 'f r o g', 'blend'), w('slug', 's l u g', 'blend'), w('crab', 'c r a b', 'blend'),
   w('drum', 'd r u m', 'blend'), w('flag', 'f l a g', 'blend'), w('star', 's t ar', 'blend'),
+  // silent-e words: the vowel "says its name" (capital letter = long vowel sound)
+  w('cake', 'c A k', 'silent-e'), w('gate', 'g A t', 'silent-e'), w('bike', 'b I k', 'silent-e'), w('kite', 'k I t', 'silent-e'),
+  w('rope', 'r O p', 'silent-e'), w('cone', 'c O n', 'silent-e'), w('bone', 'b O n', 'silent-e'), w('cube', 'c U b', 'silent-e'),
 ];
 
 const tagged = (t) => WORDS.filter((x) => x.tags.includes(t));
 export const CVC = tagged('cvc');                       // Tier 1: beginning sounds (all start with one clear consonant)
 export const CVC_ANIMALS = tagged('animal');            // Tier 2: CVC names
 export const TRICKY = [...tagged('digraph'), ...tagged('blend')]; // Tier 3: digraphs and blends
+export const DIGRAPH = tagged('digraph');
+export const SILENT_E = tagged('silent-e');
 
 // Rhyme families. `pics` are pictured words (possible answers); `say` are extra
 // spoken-only rhyming words used as the target ("Which one rhymes with mat?").
@@ -62,6 +68,7 @@ export const PHONEMES = {
   b: 'buh', c: 'kuh', d: 'duh', f: 'fuh', g: 'guh', h: 'huh', j: 'juh', k: 'kuh', l: 'luh', m: 'muh',
   n: 'nuh', p: 'puh', r: 'ruh', s: 'suh', t: 'tuh', v: 'vuh', w: 'wuh', x: 'kuh suh', y: 'yuh', z: 'zuh',
   a: 'ah', e: 'eh', i: 'ih', o: 'ah', u: 'uh',
-  sh: 'shuh', ch: 'chuh', th: 'thuh', ll: 'luh', ar: 'are',
+  sh: 'shuh', ch: 'chuh', th: 'thuh', ll: 'luh', ck: 'kuh', ar: 'are',
+  A: 'A', E: 'E', I: 'I', O: 'O', U: 'U',   // long vowels: the letter's name
 };
 export const SYNTH_PHONEMES = new Set(['s', 'sh', 'f', 'th', 'x', 'a', 'i']);

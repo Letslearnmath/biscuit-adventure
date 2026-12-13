@@ -40,15 +40,19 @@ export function unlockSpeech() {
 }
 
 // ---- recorded audio lookup: audio/<id>.mp3, probed once and remembered ----
+// Single words, numbers and letter sounds are normally in Biscuit's voice.
+// When another character says them (Clementine in Signal Light), a clip in
+// that character's folder is used if there is one: audio/clementine/word_bug.mp3.
 const found = new Map();
-function probe(id) {
-  if (!found.has(id)) {
-    found.set(id, fetch(`audio/${id}.mp3`)
-      .then((r) => (r.ok && !/text\/html/.test(r.headers.get('content-type') || '') ? r.blob() : null))
-      .then((b) => (b && b.size > 200 ? URL.createObjectURL(b) : null))
-      .catch(() => null));
-  }
-  return found.get(id);
+const fetchClip = (url) => fetch(url)
+  .then((r) => (r.ok && !/text\/html/.test(r.headers.get('content-type') || '') ? r.blob() : null))
+  .then((b) => (b && b.size > 200 ? URL.createObjectURL(b) : null))
+  .catch(() => null);
+function probe(id, who) {
+  const own = who && who !== 'biscuit' && /^(word|num|ph)_/.test(id);
+  const key = own ? `${who}/${id}` : id;
+  if (!found.has(key)) found.set(key, own ? fetchClip(`audio/${who}/${id}.mp3`).then((u) => u || probe(id)) : fetchClip(`audio/${id}.mp3`));
+  return found.get(key);
 }
 
 // ---- captions ----
@@ -184,7 +188,7 @@ export async function speak(who, segs, opts = {}) {
   if (!opts.noReplay) last = { who, segs };
   const toks = buildTokens(segs);
   renderCaption(toks);
-  const urls = await Promise.all(segs.map((s) => (s.id ? Promise.race([probe(s.id), wait(450).then(() => null)]) : null)));
+  const urls = await Promise.all(segs.map((s) => (s.id ? Promise.race([probe(s.id, who), wait(450).then(() => null)]) : null)));
   if (wasSpeaking) { wasSpeaking = false; await wait(70); }  // let cancel() settle before speaking again
   if (my !== token) return false;
   curWho = who; hooks.talk(who, true);
