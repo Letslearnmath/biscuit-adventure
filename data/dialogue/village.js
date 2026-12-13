@@ -18,7 +18,6 @@ export default {
   biscuit_signpost_locked: ['biscuit', 'This signpost points to the sea, but the path is hard to find. We need a map.'],
   biscuit_signpost_open: ['biscuit', 'Meow-tastic! Now I can see the way to the Seaside Cliffs!'],
   biscuit_signpost_after: ['biscuit', 'This way to the sea!'],
-  biscuit_cliffs_soon: ['biscuit', "The path to the Seaside Cliffs is open! Captain Clementine's lighthouse will be our next adventure."],
   biscuit_bea_closed: ['biscuit', "Bea's Honey Stand. The sign says, back soon! I guess Bea is buzzy. I mean, busy!"],
   biscuit_cart_early: ['biscuit', "So many parcels! Let's ask Pip in the post office about them."],
   biscuit_cart_done: ['biscuit', 'Every parcel is delivered!'],

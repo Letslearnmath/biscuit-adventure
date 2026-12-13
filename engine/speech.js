@@ -7,8 +7,10 @@ export const speechSettings = { captions: true, volume: 0.8 };
 const hooks = { talk() {} };            // (who, on) -> start/stop a puppet's mouth
 export function onTalk(fn) { hooks.talk = fn; }
 
-const PITCH = { biscuit: 1.4, pip: 1.0, narrator: 1.1 };
-const RATE = { biscuit: 0.95, pip: 0.9, narrator: 0.92 };
+const PITCH = { biscuit: 1.4, narrator: 1.1 };
+const RATE = { biscuit: 0.95, narrator: 0.92 };
+/** Give a speaker their own voice: setVoice('pip', { pitch: 1, rate: 0.9 }). Characters declare this in their definition. */
+export function setVoice(who, v) { if (v.pitch) PITCH[who] = v.pitch; if (v.rate) RATE[who] = v.rate; }
 
 let token = 0, cancelCurrent = null, curWho = null, voice = null, keepAlive = null;
 let last = null, replayFn = null, hideTimer = null, wasSpeaking = false;
@@ -123,8 +125,9 @@ function tts(who, text, toks, from, to) {
     u.onend = () => finish(true);
     u.onerror = () => { if (!done) { begin(); clearTimeout(dog); dog = setTimeout(() => finish(true), est); } };
     // speech never started (no voice installed, or blocked): run the captions alone
-    startT = setTimeout(() => { if (!heard) { begin(); clearTimeout(dog); dog = setTimeout(() => finish(true), est + 300); } }, 900);
-    dog = setTimeout(() => finish(true), est * 1.8 + 3000); // some devices never fire "end"
+    // (if the device says it is speaking, trust it and wait for the real end instead)
+    startT = setTimeout(() => { if (!heard && !synth.speaking && !synth.pending) { begin(); clearTimeout(dog); dog = setTimeout(() => finish(true), est + 300); } }, 1200);
+    dog = setTimeout(() => finish(true), est * 2 + 4000); // some devices never fire "end"
     try { synth.speak(u); } catch (e) { u.onerror(); }
   });
 }
@@ -144,6 +147,9 @@ function playClip(url, toks, from, to) {
     const p = audioEl.play(); if (p && p.catch) p.catch(() => finish(true));
   });
 }
+
+/** True while a line is being spoken (or about to be). */
+export function isSpeaking() { return curWho !== null || cancelCurrent !== null; }
 
 export function stopSpeech() {
   token++;

@@ -2,14 +2,16 @@
 // Strategy: pre-cache the whole app on install, then serve from cache first
 // and refresh each file in the background (updates show on the next launch).
 // When you add a new file (scene, puzzle, data), add it to SHELL and bump VERSION.
-const VERSION = 'v2-village';
+const VERSION = 'v3-cliffs';
 const CACHE = 'biscuit-' + VERSION;
 const SHELL = [
   './',
   'characters/biscuit.js',
+  'characters/clementine.js',
   'characters/pip.js',
   'css/style.css',
   'data/areas.js',
+  'data/dialogue/cliffs.js',
   'data/dialogue/common.js',
   'data/dialogue/village.js',
   'data/items.js',
@@ -43,6 +45,9 @@ const SHELL = [
   'manifest.json',
   'puzzles/houseNumbers.js',
   'puzzles/mailSort.js',
+  'puzzles/signalLight.js',
+  'puzzles/stairSteps.js',
+  'scenes/cliffs.js',
   'scenes/parts.js',
   'scenes/title.js',
   'scenes/village.js',

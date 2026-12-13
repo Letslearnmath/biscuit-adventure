@@ -4,9 +4,10 @@ An original point-and-click learning adventure for tablets, for children ages 5�
 (K–2 phonics, reading and math). Plain HTML, CSS and JavaScript modules — no build
 step, no dependencies, works offline once installed.
 
-**Current build: Phase 2** — title screen, Biscuit and Rolly, and Maple Hollow
-Village (Village Square, Post Office, Maple Street) with Pip and two puzzles,
-Mail Sort and House Numbers. See `DESIGN.md` for the full plan.
+**Current build: Phase 3a** — Maple Hollow Village (Pip; Mail Sort, House
+Numbers) and Seaside Cliffs (Captain Clementine; Stair Steps, Signal Light).
+The rope ladder to the Sky Islands shows a "More coming soon!" card until that
+area is built. See `DESIGN.md` for the full plan.
 
 ## Run it on your computer
 
@@ -30,7 +31,7 @@ Then open <http://localhost:8000/>. Any static server works.
 All paths are relative, so it works from the `/<repo-name>/` sub-path.
 
 **When you publish a change,** bump `VERSION` at the top of `sw.js` (for example
-`v2-village` → `v3-cliffs`). Tablets that already installed the game pick up the
+`v3-cliffs` → `v4-sky`). Tablets that already installed the game pick up the
 new version the next time they open it while online (it may take one more
 launch to appear).
 
@@ -93,7 +94,23 @@ logic), its puzzle modules and a dialogue file; register them in
 **Adding a word:** add it to `data/words.js` and draw its picture in
 `data/pictures.js`.
 
-## What to test on the tablet (Phase 2)
+## What to test on the tablet (Phase 3a: Seaside Cliffs)
+
+- From the square, the right arrow now leads to the cliffs (or use the
+  grown-ups' menu → Jump to an area → Seaside Cliffs to skip the village).
+- Lighthouse door → Clementine explains → tap the staircase for Stair Steps.
+  Planks should stay under your finger for the whole drag.
+- She leads you up; tap the lamp for Signal Light. Listen to the letter sounds
+  at 1st and 2nd grade level: this is where text-to-speech is weakest.
+- She gives the Spyglass and Lantern; go back outside and drag the Spyglass
+  onto the lookout railing on the cliff. The ladder ends this build.
+- Surprises: sea (big splash), foghorn, bottle, seagull (takes the hat), crab;
+  spider and barrel on the stairs; pennants and ship's wheel in the lamp room.
+- Reset progress in the grown-ups' menu now really starts over.
+- Leave it idle: the glow comes at 15 s and Biscuit speaks once at 30 s, never
+  over another voice.
+
+## What to test on the tablet (Phase 2: Village)
 
 - Tap to Play starts sound; Biscuit's intro is spoken with highlighted captions.
 - Tap the door → Pip explains → cubbies start Mail Sort; the cart on Maple

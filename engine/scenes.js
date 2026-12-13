@@ -1,7 +1,7 @@
 // Scene manager. A scene is data:
 //   { art(game) -> SVG markup, ui:'scene'|'title', ground, scale,
 //     entries:{ default:[x,dir], <fromSceneId>:[x,dir] },   // where Biscuit appears
-//     actors:[{ def, x, y, scale, slot }], hotspots:[...],
+//     actors:[{ def, x, y, scale, slot, when?(game) }], hotspots:[...],
 //     update(root, game)   // sync art with quest flags
 //     next(game)           // id of the hotspot to hint at when idle
 //     onEnter(game, from)  // optional scripted arrival }
@@ -15,7 +15,7 @@ import { wipe } from './transitions.js';
 import { uiMode } from './ui.js';
 import { idle } from './idle.js';
 import { saveState } from './save.js';
-import { stopSpeech } from './speech.js';
+import { stopSpeech, setVoice } from './speech.js';
 import { sfx } from './sfx.js';
 import { BISCUIT, ROLLY } from '../characters/biscuit.js';
 
@@ -53,6 +53,8 @@ export async function gotoScene(id, from = cur ? cur.id : null) {
   const root = game.root = S(def.art(game), { id: `scene-${id}` }, stage.scene);
 
   for (const a of def.actors || []) {
+    if (a.when && !a.when(game)) continue;
+    if (a.def.voice) setVoice(a.def.id, a.def.voice);
     const slot = (a.slot && root.querySelector(a.slot)) || root;
     const p = createPuppet(a.def, slot).setPos(a.x, a.y, a.scale || 1).face(a.dir || 1);
     game.actors[a.def.id] = game.talkers[a.def.id] = p;
@@ -88,8 +90,8 @@ export async function gotoScene(id, from = cur ? cur.id : null) {
 /** Idle hints for exploring: glow the next useful hotspot, then a spoken nudge. */
 export function armIdle() {
   idle.set(
-    () => { if (!game.busy && cur && cur.def.next) { const h = cur.def.next(game); if (h) showGlow(h); } },
-    () => { if (!game.busy && cur && cur.def.ui !== 'title') game.run(() => game.say('biscuit_nudge_01')); },
+    () => { if (cur && cur.def.next) { const h = cur.def.next(game); if (h) showGlow(h); } },
+    () => { if (cur && cur.def.ui !== 'title' && cur.def.next && cur.def.next(game)) game.run(() => game.say('biscuit_nudge_01')); },
   );
 }
 

@@ -1,6 +1,7 @@
 # DESIGN.md — Biscuit and the Lantern Festival
 
-> Status: **Phase 2 built (Maple Hollow Village), awaiting tablet test.**
+> Status: **Phase 3a built (Seaside Cliffs), awaiting tablet test.** Phase 2
+> (Maple Hollow Village) was tested on a tablet and approved 2026-12-12.
 > Phase 1 design approved 2026-12-12, including every item then marked
 >; those are now decisions (section 12).
 > This file is the source of truth for the game. Read it at the start of every
@@ -91,7 +92,16 @@ a location can be done in any order unless noted.
   ladder, which becomes the exit to the Sky Islands.
 - **Click surprises:** crab that dances sideways, seagull that steals Biscuit's
   hat and returns it, foghorn that toots, waves that splash the screen, a
-  message in a bottle.
+  message in a bottle. Built extras: spider on a thread and a mouse in a
+  barrel (stairs); ship's wheel and signal pennants that play a scale (lamp room).
+- **As built:** Clementine waits at the foot of the stairs and talks
+  automatically on the first visit. Solving Stair Steps mends the staircase
+  and she leads Biscuit up to the Lamp Room. Solving Signal Light lights the
+  lamp (the beam and the harbor boats' lanterns show outside too) and she
+  gives the Spyglass, then the Lantern. Dragging the Spyglass onto the
+  lookout shows a spyglass view of Ollie's balloon, Ollie calls down
+  (voice only until Phase 3b), and the rope ladder drops. Until the Sky
+  Islands are built, the ladder shows a "More coming soon!" card.
 
 ### 4.3 Sky Islands — Ollie
 
@@ -219,6 +229,8 @@ and `seen.<dialogueId>` for first-time lines.
 - **Rounds:** each puzzle is 5 rounds, about 2–3 minutes. Progress shows as a
   column of stars; a back button leaves the puzzle at any time with no penalty. Bee Count
   is 3 rounds. Glow Flowers is 6 flowers.
+- **Starting steps:** Village and Cliffs start at step 1; later locations
+  start at step 2.
 - **Misses:** miss 1 → silly kind reaction + spoken hint (`hint(1)`). Miss 2 →
   stronger scaffold (`hint(2)`: highlight the right sound, show counting dots,
   model the first step). Miss 3 → wrong choices fade out so only the right one
@@ -258,10 +270,15 @@ addition and subtraction, place value, comparing, money, time.
 - **House Numbers:** a scrolling-free street of 5–6 houses; drag parcel to door.
 - **Bee Count:** tap each bee to send it into the hive (count spoken aloud),
   then tap the numeral that matches.
-- **Stair Steps:** drag numbered planks into gaps on the spiral; correct planks
-  snap and play a rising note.
-- **Signal Light:** the lamp flashes once per sound; tap one of 3 pictures.
-  Tapping the lamp repeats the sounds.
+- **Stair Steps:** one flight of five steps per round. Drag numbered planks
+  into the gaps; each correct plank snaps with a rising note and the round
+  ends when every gap is filled. Tier 1 has 2-4 gaps and no spare planks;
+  Tiers 2-3 have 1-2 gaps plus 1-2 near-miss spare planks.
+- **Signal Light:** Clementine gives the signal and Biscuit only cheers. Tap
+  one of 3 pictures (4 at step 3). Rhyming: she asks "Which picture rhymes
+  with ___?" and names each picture as it pulses. Blending: the lamp flashes
+  once per sound; the pictures are named only in the first hint. Tapping the
+  lamp or the replay button repeats the signal.
 - **Sandbag Balance:** a vertical altitude meter with a target marker; tap
   "add bag" / "drop bag" (or drag bags), balloon rises and sinks live, then tap
   the bell to confirm.
@@ -348,8 +365,11 @@ an outer `<g>`.
   boats, twinkling lights), at most ~8 animated elements at once.
 - Scene change: Biscuit hops to the edge → circle wipe closes on Biscuit →
   opens on the new scene.
-- Idle nudge: after 15 s without input, the next relevant hotspot glows gently
-  (and Biscuit looks toward it). After 30 s, Biscuit says a spoken nudge.
+- Idle nudge: after 15 s without input, the next relevant hotspot glows
+  gently. After 30 s, Biscuit says one spoken nudge. The clock restarts on
+  every touch and when speech ends, never fires while anything is being said
+  or a scripted sequence is running, and the spoken nudge is not repeated
+  until the player touches the screen again.
 - Click surprises are listed per location in section 4; each is a short
   self-contained animation + sound and can be replayed endlessly.
 
@@ -432,7 +452,11 @@ DESIGN.md  README.md
   `generate(tier, step)` → a round, `check(answer)` → correct or not, and
   `hint(level)` → spoken segments plus an optional follow-up sequence; plus
   `background()`, `prompt(roundIndex)` and `mount(layer, api)`, which draws
-  the round and returns `{ wrong, scaffold(level), celebrate, nudge }`. The framework owns rounds, miss counting, step adaptation,
+  the round and returns `{ wrong, step, scaffold(level), celebrate, nudge }`.
+  `check` may return `'more'` for a correct move in a multi-step round.
+  A prompt or hint may be `{ segs, after(say) }` to continue as a timed,
+  cancellable sequence (count aloud, flash sounds, name pictures). A puzzle
+  may set `speaker` (who gives instructions) and `actors` (extra puppets). The framework owns rounds, miss counting, step adaptation,
   celebration and the Scrapbook entry.
 - **Adding a location** = new scene module + its puzzle modules + dialogue
   data, registered in `engine/main.js`, listed in `SHELL` in `sw.js`, and
@@ -484,6 +508,14 @@ Approved 2026-12-12:
    captions still play on a timer so the game never stalls.
 10. **Rolly has no face.**
 
+Rules learned from testing:
+
+- Never move a dragged element in the DOM during a drag (it drops the touch);
+  reorder its siblings instead.
+- Anything that replaces saved state (reset) must also replace `game.state`,
+  because the page-hide autosave writes whatever is in memory.
+- Unbuilt exits must show the "More coming soon!" card, never just a line.
+
 Open risks to check on real tablets:
 
 - Voice quality and word-timing events differ by device and installed voices.
@@ -497,3 +529,10 @@ Open risks to check on real tablets:
   Biscuit and Rolly, Maple Hollow Village (3 screens), Pip, Mail Sort, House
   Numbers, PWA shell, parent menu. Tested in desktop Chrome with mouse and
   emulated touch, all three tiers, offline reload; not yet on a physical tablet.
+- 2026-12-12 — Phase 2 tablet-tested and approved. Fixed: reset progress did not
+  stick (autosave wrote old state back); idle nudge could repeat and cut in.
+- 2026-12-12 — Phase 3a built: Seaside Cliffs (3 screens), Captain Clementine,
+  Stair Steps, Signal Light, Spyglass and Lantern, spyglass-to-ladder route.
+  Engine: multi-step rounds, spoken prompt sequences, puzzle actors and
+  speakers, per-character voices, up/down arrows, conditional actors, iris
+  view, "coming soon" card.

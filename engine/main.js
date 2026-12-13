@@ -5,7 +5,7 @@ import { loadState, saveState } from './save.js';
 import { onFlagChange, flag, setFlag } from './quests.js';
 import { say } from './dialogue.js';
 import { registerLines } from './dialogue.js';
-import { onTalk, unlockSpeech } from './speech.js';
+import { onTalk, unlockSpeech, isSpeaking } from './speech.js';
 import { sfx, unlockAudio } from './sfx.js';
 import { registerScenes, gotoScene, refreshScene } from './scenes.js';
 import { registerPuzzles, runPuzzle } from './puzzles.js';
@@ -17,15 +17,20 @@ import { idle } from './idle.js';
 // ---- content (add new locations here; the engine needs no changes) ----
 import commonLines from '../data/dialogue/common.js';
 import villageLines from '../data/dialogue/village.js';
+import cliffsLines from '../data/dialogue/cliffs.js';
 import { title } from '../scenes/title.js';
 import villageScenes from '../scenes/village.js';
+import cliffsScenes from '../scenes/cliffs.js';
 import mailSort from '../puzzles/mailSort.js';
 import houseNumbers from '../puzzles/houseNumbers.js';
+import stairSteps from '../puzzles/stairSteps.js';
+import signalLight from '../puzzles/signalLight.js';
 
 registerLines(commonLines);
 registerLines(villageLines);
-registerScenes({ title, ...villageScenes });
-registerPuzzles([mailSort, houseNumbers]);
+registerLines(cliffsLines);
+registerScenes({ title, ...villageScenes, ...cliffsScenes });
+registerPuzzles([mailSort, houseNumbers, stairSteps, signalLight]);
 
 // ---- game context ----
 game.state = loadState();
@@ -47,7 +52,8 @@ initStage();
 initInventory();
 initUI();
 applySettings();
-onTalk((who, on) => { const p = game.talkers[who]; if (p) p.talk(on); });
+onTalk((who, on) => { const p = game.talkers[who]; if (p) p.talk(on); if (!on) idle.reset(); });
+idle.blocked = () => (game.busy && !game.inPuzzle) || isSpeaking() || !stage.parent.hidden;
 onFlagChange(refreshScene);
 
 // ---- title screen: the first tap unlocks audio and speech (needed on iPad) ----

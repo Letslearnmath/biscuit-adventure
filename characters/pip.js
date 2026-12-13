@@ -4,6 +4,7 @@ const st = `stroke="${O}" stroke-width="4" stroke-linejoin="round" stroke-lineca
 
 export const PIP = {
   id: 'pip',
+  voice: { pitch: 1.0, rate: 0.9 },
   markup: `
 <g class="p-breathe">
   <g class="p-tail" style="transform-origin:48px -18px">

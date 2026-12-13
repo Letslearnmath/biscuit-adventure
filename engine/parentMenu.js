@@ -51,6 +51,7 @@ export function openParentMenu() {
     } else if (b.dataset.a === 'reset') {
       if (b.dataset.sure) {
         const f = freshState(); f.tier = st.tier; f.settings = st.settings;
+        game.state = f; game.flags = f.flags;   // so the autosave on page-hide keeps the fresh state
         saveState(f); location.reload(); return;
       }
       b.dataset.sure = '1'; b.textContent = 'Tap again to erase all progress'; return;

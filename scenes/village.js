@@ -163,7 +163,7 @@ async function flowerSurprise(game, root) {
 
 const square = {
   ground: 650, scale: 0.78,
-  entries: { default: [150, 1], postoffice: [250, 1], street: [110, 1] },
+  entries: { default: [150, 1], postoffice: [250, 1], street: [110, 1], cliffs: [900, -1] },
   art: squareArt,
   update(root) { root.querySelector('#pinned-map').style.display = flag('cliffsOpen') ? '' : 'none'; },
   hotspots: [
@@ -188,7 +188,7 @@ const square = {
         },
       },
     },
-    { id: 'toCliffs', rect: [918, 562, 100, 84], arrow: 'right', walkX: 930, when: () => flag('cliffsOpen'), say: 'biscuit_cliffs_soon' },
+    { id: 'toCliffs', rect: [918, 562, 100, 84], arrow: 'right', walkX: 930, when: () => flag('cliffsOpen'), goto: 'cliffs' },
     { id: 'toStreet', rect: [8, 566, 100, 90], arrow: 'left', walkX: 46, goto: 'street' },
   ],
   next() {

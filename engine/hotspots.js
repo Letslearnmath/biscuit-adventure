@@ -1,5 +1,5 @@
 // Hotspot system. A hotspot is data:
-//   { id, rect:[x,y,w,h], when?(game), arrow?:'left'|'right', walkX?, walk?:false,
+//   { id, rect:[x,y,w,h], when?(game), arrow?:'left'|'right'|'up'|'down', walkX?, walk?:false,
 //     surprise?(game, root)          -> tap-for-fun, fires instantly, never blocks
 //     goto?:'sceneId' | say?:'lineId'|[ids] | puzzle?:'id' | do?(game)  -> the action
 //     accepts?: { itemId: async (game) => {} }   -> items that can be dropped here }
@@ -26,7 +26,7 @@ export function refreshHotspots() {
     const [x, y, w, hh] = h.rect;
     if (h.arrow) {
       S(`<g class="arrow"><path d="M-36-17h36v-23l42 40-42 40v-23h-36z" fill="#ffd54a" stroke="${O}" stroke-width="5" stroke-linejoin="round"/></g>`,
-        { transform: `translate(${x + w / 2},${y + hh / 2}) rotate(${h.arrow === 'left' ? 180 : 0})` }, layer);
+        { transform: `translate(${x + w / 2},${y + hh / 2}) rotate(${{ right: 0, left: 180, up: -90, down: 90 }[h.arrow] || 0})` }, layer);
     }
     const r = el('rect', { x, y, width: w, height: hh, fill: 'transparent', 'pointer-events': 'all', class: 'hot' }, layer);
     r.addEventListener('pointerdown', (e) => { e.preventDefault(); tap(h); });

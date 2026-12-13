@@ -56,6 +56,8 @@ body.paused * { animation-play-state: paused !important; }
 @keyframes flow { to { stroke-dashoffset: -24; } }
 .puff { animation: puff 5s ease-out infinite; }
 @keyframes puff { 0% { transform: translateY(0) scale(.5); opacity: 0; } 15% { opacity: .8; } 100% { transform: translateY(-90px) scale(1.5); opacity: 0; } }
+.spin { animation: spin 7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
 .hintglow { animation: hintglow 1.1s ease-in-out infinite alternate; pointer-events: none; }
 @keyframes hintglow { from { opacity: .15; transform: scale(.92); } to { opacity: .9; transform: scale(1.06); } }
 .arrow { animation: nudge 1s ease-in-out infinite alternate; pointer-events: none; }

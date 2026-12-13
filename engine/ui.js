@@ -3,6 +3,7 @@
 import { stage } from './stage.js';
 import { el, S, O, flash } from './svg.js';
 import { replay } from './speech.js';
+import { say } from './dialogue.js';
 import { sfx } from './sfx.js';
 import { showWagon } from './inventory.js';
 import { openParentMenu } from './parentMenu.js';
@@ -40,4 +41,23 @@ export function initUI() {
 export function uiMode(mode) {
   showWagon(mode === 'scene');
   replayBtn.style.display = mode === 'title' ? 'none' : '';
+}
+
+/**
+ * Show a big picture card over the scene (e.g. "more adventures coming soon"),
+ * speak a line, and wait for a tap. `art` is SVG markup in a 300 x 200 box.
+ */
+export async function showCard(art, lineId) {
+  const g = S(`<rect width="1024" height="768" fill="rgba(29,21,48,.6)"/>
+    <g transform="translate(312,200)"><rect x="-40" y="-40" width="480" height="400" rx="36" fill="#fffaf0" stroke="${O}" stroke-width="7"/>
+      <g transform="translate(50,0)">${art}</g>
+      <g class="pulse" style="transform-origin:200px 290px"><circle cx="200" cy="290" r="44" fill="#62b865" stroke="${O}" stroke-width="5"/>
+        <path d="M180 290l14 15 28-32" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g></g>`,
+    { class: 'hot' }, stage.fx);
+  sfx('chime');
+  const tapped = new Promise((res) => setTimeout(() => g.addEventListener('pointerdown', (e) => { e.preventDefault(); res(); }), 700));
+  if (lineId) say(lineId);
+  await tapped;
+  sfx('pop');
+  g.remove();
 }

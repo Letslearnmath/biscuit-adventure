@@ -22,6 +22,31 @@ export const CVC = tagged('cvc');                       // Tier 1: beginning sou
 export const CVC_ANIMALS = tagged('animal');            // Tier 2: CVC names
 export const TRICKY = [...tagged('digraph'), ...tagged('blend')]; // Tier 3: digraphs and blends
 
+// Rhyme families. `pics` are pictured words (possible answers); `say` are extra
+// spoken-only rhyming words used as the target ("Which one rhymes with mat?").
+export const RHYMES = [
+  { pics: ['cat', 'hat', 'bat', 'rat'], say: ['mat', 'sat'] },
+  { pics: ['bug', 'jug', 'slug'], say: ['mug', 'rug', 'hug'] },
+  { pics: ['dog', 'log', 'frog'], say: ['fog', 'jog', 'hog'] },
+  { pics: ['chip', 'ship'], say: ['lip', 'zip', 'dip'] },
+  { pics: ['hen'], say: ['pen', 'ten', 'men'] },
+  { pics: ['sun'], say: ['run', 'fun', 'bun'] },
+  { pics: ['pot'], say: ['hot', 'dot', 'cot'] },
+  { pics: ['net'], say: ['wet', 'jet', 'pet'] },
+  { pics: ['bed'], say: ['red', 'fed'] },
+  { pics: ['mop'], say: ['hop', 'top', 'pop'] },
+  { pics: ['van'], say: ['man', 'fan', 'can', 'pan'] },
+  { pics: ['pig'], say: ['wig', 'dig', 'big'] },
+  { pics: ['fox'], say: ['box'] },
+  { pics: ['fish'], say: ['dish', 'wish'] },
+  { pics: ['shell'], say: ['bell', 'well', 'tell'] },
+  { pics: ['flag'], say: ['bag', 'tag', 'wag'] },
+  { pics: ['star'], say: ['car', 'jar', 'far'] },
+  { pics: ['drum'], say: ['hum', 'gum', 'yum'] },
+  { pics: ['crab'], say: ['cab', 'tab', 'grab'] },
+];
+export const wordInfo = (word) => WORDS.find((x) => x.w === word);
+
 // Letter pairs that look or sound alike; kept apart at the easiest step.
 export const CONFUSABLE = [['b', 'p'], ['b', 'd'], ['d', 't'], ['m', 'n'], ['f', 'v'], ['c', 'j'], ['s', 'f'], ['p', 'd']];
 

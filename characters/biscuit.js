@@ -35,7 +35,7 @@ export const BISCUIT = {
     <path class="p-mouth-closed" d="M-11-94q5.500 7 11 0q5.500 7 11 0" fill="none" ${st} stroke-width="3.500"/>
     <g class="p-mouth-open"><ellipse cx="0" cy="-90" rx="10" ry="8.500" fill="#7a2f2f" ${st} stroke-width="3.500"/><ellipse cx="0" cy="-86" rx="5.500" ry="3.500" fill="#f58a9a"/></g>
     <path d="M-28-96l-26-4M-28-91l-25 5M28-96l26-4M28-91l25 5" stroke="${O}" stroke-width="2.500" stroke-linecap="round" opacity=".6"/>
-    <g transform="rotate(-9 0 -150)">
+    <g class="p-hat" transform="rotate(-9 0 -150)">
       <ellipse cx="0" cy="-143" rx="66" ry="14" fill="#4f9d52" ${st}/>
       <path d="M-40-146q-2-48 40-48q42 0 40 48z" fill="#62b865" ${st}/>
       <path d="M-40-150q40 9 80 0" fill="none" stroke="#2f6b3a" stroke-width="9"/>
