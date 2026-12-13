@@ -4,8 +4,9 @@ import { S, anim, tween, wait, pick, rand, sparkles } from '../engine/svg.js';
 import { sfx } from '../engine/sfx.js';
 import { stage } from '../engine/stage.js';
 import { flag, setFlag } from '../engine/quests.js';
-import { addItem, removeItem } from '../engine/inventory.js';
+import { addItem, removeItem, hasItem } from '../engine/inventory.js';
 import { PIP } from '../characters/pip.js';
+import { BEA } from '../characters/bea.js';
 import { O, st, cloud, maple, tuft, envelope, house, parcel } from './parts.js';
 
 const hop = [{ transform: 'translateY(0)' }, { transform: 'translateY(-18px)' }, { transform: 'translateY(0)' }];
@@ -54,6 +55,29 @@ async function playHouseNumbers(game) {
   }
 }
 
+// Bea's honey stand opens once Rosie has asked for honey (Meadow Hills quest).
+async function visitBea(game) {
+  if (!flag('honeyRequested')) return game.say('biscuit_bea_closed');
+  const bea = game.actors.bea;
+  if (!flag('talkedBea')) {
+    if (bea) bea.react('wave');
+    await game.say(['bea_intro_01', 'bea_intro_02']);
+    setFlag('talkedBea');
+    return;
+  }
+  if (flag('beeCountDone')) await game.say('biscuit_more_bees');
+  const done = await game.puzzle('beeCount');
+  if (done && !flag('beeCountDone')) {
+    setFlag('beeCountDone');
+    if (bea) bea.react('dance');
+    await game.say('bea_done');
+    await addItem('honey', { x: 790, y: 440 });
+    setFlag('hasHoney');
+    game.biscuit.react('dance');
+    await game.say('biscuit_honey_got');
+  }
+}
+
 // =====================================================================
 //  Village Square
 // =====================================================================
@@ -98,9 +122,11 @@ const squareArt = () => `
   <path d="M678 384L702 330H878L902 384Z" fill="#ffd54a" ${st}/>
   <path d="M724 330L706 384h36l10-54zM796 330l-6 54h36l-2-54zM852 330l14 54h36L878 330z" fill="#fffaf0" opacity=".85"/>
   <path d="M678 384q18 16 37 0q19 16 37 0q19 16 38 0q18 16 37 0q19 16 37 0q19 16 38 0" fill="none" ${st}/>
-  <g class="sway" style="transform-origin:836px 386px;animation-duration:3s"><path d="M812 388v20M860 388v20" stroke="${O}" stroke-width="3"/>
+  <g id="bea-sign" class="sway" style="transform-origin:836px 386px;animation-duration:3s"><path d="M812 388v20M860 388v20" stroke="${O}" stroke-width="3"/>
     <rect x="792" y="406" width="88" height="58" rx="8" fill="#fffaf0" ${st}/>
     <text x="836" y="430" text-anchor="middle" font-size="17" fill="${O}">Back</text><text x="836" y="452" text-anchor="middle" font-size="17" fill="${O}">soon!</text></g>
+  <g id="bea-hive"><path d="M822 482q-10-22 4-38q4-22 22-24q18 2 22 24q14 16 4 38z" fill="#f6b23c" ${st} stroke-width="3"/><path d="M826 468h44M828 452h40" stroke="#d98a2c" stroke-width="3" stroke-linecap="round"/><ellipse cx="848" cy="474" rx="7" ry="6" fill="${O}"/></g>
+  <g id="slot-bea"></g>
 
   <!-- signpost to the coast -->
   <rect x="944" y="474" width="12" height="130" fill="#8a5a34" ${st} stroke-width="3"/>
@@ -166,14 +192,19 @@ const square = {
   ground: 650, scale: 0.78,
   entries: { default: [150, 1], postoffice: [250, 1], street: [110, 1], cliffs: [900, -1] },
   art: squareArt,
-  update(root) { root.querySelector('#pinned-map').style.display = flag('cliffsOpen') ? '' : 'none'; },
+  actors: [{ def: BEA, x: 760, y: 486, scale: 0.6, slot: '#slot-bea', dir: 1, when: () => flag('honeyRequested') }],
+  update(root) {
+    root.querySelector('#pinned-map').style.display = flag('cliffsOpen') ? '' : 'none';
+    root.querySelector('#bea-sign').style.display = flag('honeyRequested') ? 'none' : '';
+    root.querySelector('#bea-hive').style.display = flag('honeyRequested') ? '' : 'none';
+  },
   hotspots: [
     { id: 'weathervane', rect: [196, 76, 90, 84], surprise: vaneSurprise },
     { id: 'mailbox', rect: [398, 460, 86, 124], surprise: mailboxSurprise },
     { id: 'fountain', rect: [476, 452, 228, 150], surprise: fishSurprise },
     { id: 'flowerpot', rect: [292, 520, 76, 120], surprise: flowerSurprise },
     { id: 'door', rect: [188, 372, 104, 164], walkX: 240, goto: 'postoffice' },
-    { id: 'bea', rect: [680, 330, 220, 236], walkX: 770, say: 'biscuit_bea_closed' },
+    { id: 'bea', rect: [680, 330, 220, 236], walkX: 640, do: visitBea },
     {
       id: 'signpost', rect: [892, 462, 112, 96], walkX: 880,
       do: (game) => game.say(flag('cliffsOpen') ? 'biscuit_signpost_after' : 'biscuit_signpost_locked'),
@@ -193,6 +224,8 @@ const square = {
     { id: 'toStreet', rect: [8, 566, 100, 90], arrow: 'left', walkX: 46, goto: 'street' },
   ],
   next() {
+    if (flag('honeyRequested') && !flag('beeCountDone')) return 'bea';
+    if (flag('honeyRequested')) return null;
     if (!flag('talkedPip')) return 'door';
     if (flag('mailSortDone') && !flag('houseNumbersDone')) return 'toStreet';
     if (!flag('hasCoastMap')) return 'door';

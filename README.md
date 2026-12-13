@@ -4,11 +4,12 @@ An original point-and-click learning adventure for tablets, for children ages 5�
 (K–2 phonics, reading and math). Plain HTML, CSS and JavaScript modules — no build
 step, no dependencies, works offline once installed.
 
-**Current build: Phase 3b** — Maple Hollow Village (Pip; Mail Sort, House
-Numbers), Seaside Cliffs (Captain Clementine; Stair Steps, Signal Light) and
-Sky Islands (Ollie; Sandbag Balance, Cloud Map, balloon fast travel). The
-signpost cloud toward Meadow Hills shows a "More coming soon!" card until
-that area is built. See `DESIGN.md` for the full plan.
+**Current build: Phase 3c** — four of the six areas: Maple Hollow Village
+(Pip, Bea; Mail Sort, House Numbers, Bee Count), Seaside Cliffs (Captain
+Clementine; Stair Steps, Signal Light), Sky Islands (Ollie; Sandbag Balance,
+Cloud Map, balloon fast travel) and Meadow Hills (Rosie, Moe; Open Sign,
+Recipe Cards, Make Change). Moe's tunnel shows a "More coming soon!" card
+until Under the Hills is built. See `DESIGN.md` for the full plan.
 
 ## Run it on your computer
 
@@ -32,7 +33,7 @@ Then open <http://localhost:8000/>. Any static server works.
 All paths are relative, so it works from the `/<repo-name>/` sub-path.
 
 **When you publish a change,** bump `VERSION` at the top of `sw.js` (for example
-`v4-sky` → `v5-meadow`). Tablets that already installed the game pick up the
+`v5-meadow` → `v6-under`). Tablets that already installed the game pick up the
 new version the next time they open it while online (it may take one more
 launch to appear).
 
@@ -97,6 +98,20 @@ logic), its puzzle modules and a dialogue file; register them in
 
 **Adding a word:** add it to `data/words.js` and draw its picture in
 `data/pictures.js`.
+
+## What to test on the tablet (Phase 3c: Meadow Hills)
+
+- Fly on from the Cloud Sea signpost (or grown-ups' menu → Jump to an area →
+  Meadow Hills). Rosie explains; tap the clock on the truck for Open Sign.
+  Check that the clock hands are easy to drag with a finger.
+- Tap the pot for Recipe Cards (tap the card to hear it) and the yellow cash
+  box in the truck window for Make Change.
+- Rosie asks for honey: balloon button → village → Bea at the honey stand →
+  Bee Count → fly back → drag the honey onto Rosie.
+- Right arrow to the Hillside: drag the muffin onto sleeping Moe. The tunnel
+  ends this build.
+- Surprises: steam, spatula, truck horn (clearing); cows, dandelion
+  (hillside).
 
 ## What to test on the tablet (Phase 3b: Sky Islands)
 

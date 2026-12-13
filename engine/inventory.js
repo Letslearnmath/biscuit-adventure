@@ -9,25 +9,27 @@ import { saveState } from './save.js';
 import { sfx } from './sfx.js';
 import { ITEMS } from '../data/items.js';
 
-const WX = 512, WY = 704;              // wagon position on the stage
-const SLOTS = [-120, 0, 120];          // item slot centres, relative to the wagon
-const ITEM_Y = -108, ITEM_S = 0.8;     // item art is a 100x100 box
+const WX = 512, WY = 702;              // centre of the wagon bar on the stage
+const SLOTS = [-108, 0, 108];          // item slot centres, relative to the wagon
+const ITEM_S = 0.6, ITEM_Y = -28;     // item art is a 100 x 100 box, shown 62 units square
 
+// Rolly drawn as an item bar: a wagon bed seen from the side with three
+// cream-coloured wells, so items sit against the wagon and not over the scene.
 const WAGON = `
-  <path d="M196-8q44-8 52-52" fill="none" stroke="${O}" stroke-width="9" stroke-linecap="round"/>
-  <circle cx="250" cy="-66" r="10" fill="#f6c94a" stroke="${O}" stroke-width="4"/>
-  <rect x="-204" y="-30" width="408" height="58" rx="14" fill="#e2473b" stroke="${O}" stroke-width="5"/>
-  <rect x="-204" y="-30" width="408" height="15" rx="7.5" fill="#f4786a" stroke="${O}" stroke-width="5"/>
-  <path d="M-150 4h300" stroke="#b8322a" stroke-width="5" stroke-linecap="round"/>
-  <g><circle cx="-128" cy="34" r="27" fill="#fff3d6" stroke="${O}" stroke-width="5"/><circle cx="-128" cy="34" r="9" fill="#f6c94a" stroke="${O}" stroke-width="3"/></g>
-  <g><circle cx="128" cy="34" r="27" fill="#fff3d6" stroke="${O}" stroke-width="5"/><circle cx="128" cy="34" r="9" fill="#f6c94a" stroke="${O}" stroke-width="3"/></g>`;
+  <path d="M176-14q40-8 46-46" fill="none" stroke="${O}" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="223" cy="-64" r="10" fill="#f6c94a" stroke="${O}" stroke-width="4"/>
+  <circle cx="-118" cy="42" r="21" fill="#fff3d6" stroke="${O}" stroke-width="5"/><circle cx="-118" cy="42" r="7" fill="#f6c94a" stroke="${O}" stroke-width="3"/>
+  <circle cx="118" cy="42" r="21" fill="#fff3d6" stroke="${O}" stroke-width="5"/><circle cx="118" cy="42" r="7" fill="#f6c94a" stroke="${O}" stroke-width="3"/>
+  <rect x="-178" y="-42" width="356" height="84" rx="20" fill="#e2473b" stroke="${O}" stroke-width="5"/>
+  <path d="M-160-35h320" stroke="#f4786a" stroke-width="7" stroke-linecap="round"/>
+  ${SLOTS.map((x) => `<rect x="${x - 46}" y="-30" width="92" height="64" rx="14" fill="#fff3d6" stroke="${O}" stroke-width="3.500"/>`).join('')}`;
 
-let wagon = null, itemLayer = null;
+let wagon = null, wagonArt = null, itemLayer = null;
 
 export function initInventory() {
   wagon = el('g', { id: 'wagon', transform: `translate(${WX},${WY})` }, stage.ui);
-  itemLayer = el('g', {}, wagon);      // items sit behind the wagon's front panel
-  S(WAGON, {}, wagon);
+  wagonArt = S(WAGON, {}, wagon);
+  itemLayer = el('g', {}, wagon);      // items sit in the wells, on top of the wagon
   renderInventory();
 }
 
@@ -46,7 +48,7 @@ export function renderInventory() {
     draggable(g, {
       onTap() { sfx('pop'); if (!game.busy) game.run(() => game.say(item.line)); },
       onStart() { sfx('pop'); },
-      onMove(mx, my) { dx = mx; dy = my; put(dx, dy, 1); },
+      onMove(mx, my) { dx = mx; dy = my - 20; put(dx - 19, dy - 19, 1); },   // grows to full size while dragged
       onDrop(pt) {
         const h = dropTarget(id, pt);
         if (h && !game.busy) {
@@ -79,7 +81,7 @@ export async function addItem(id, from = { x: 512, y: 300 }) {
   saveState(game.state);
   renderInventory();
   sfx('rattle');
-  flash(wagon.lastChild, 'shake', 400);
+  flash(wagonArt, 'shake', 400);
 }
 
 export function removeItem(id) {

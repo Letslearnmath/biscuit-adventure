@@ -2,20 +2,25 @@
 // Strategy: pre-cache the whole app on install, then serve from cache first
 // and refresh each file in the background (updates show on the next launch).
 // When you add a new file (scene, puzzle, data), add it to SHELL and bump VERSION.
-const VERSION = 'v4-sky';
+const VERSION = 'v5-meadow';
 const CACHE = 'biscuit-' + VERSION;
 const SHELL = [
   './',
+  'characters/bea.js',
   'characters/biscuit.js',
   'characters/clementine.js',
+  'characters/moe.js',
   'characters/ollie.js',
   'characters/pip.js',
+  'characters/rosie.js',
   'css/style.css',
   'data/areas.js',
   'data/dialogue/cliffs.js',
   'data/dialogue/common.js',
+  'data/dialogue/meadow.js',
   'data/dialogue/sky.js',
   'data/dialogue/village.js',
+  'data/foods.js',
   'data/items.js',
   'data/pictures.js',
   'data/words.js',
@@ -45,13 +50,18 @@ const SHELL = [
   'icons/icon.svg',
   'index.html',
   'manifest.json',
+  'puzzles/beeCount.js',
   'puzzles/cloudMap.js',
   'puzzles/houseNumbers.js',
   'puzzles/mailSort.js',
+  'puzzles/makeChange.js',
+  'puzzles/openSign.js',
+  'puzzles/recipeCards.js',
   'puzzles/sandbagBalance.js',
   'puzzles/signalLight.js',
   'puzzles/stairSteps.js',
   'scenes/cliffs.js',
+  'scenes/meadow.js',
   'scenes/parts.js',
   'scenes/sky.js',
   'scenes/title.js',

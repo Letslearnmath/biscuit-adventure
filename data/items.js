@@ -20,6 +20,23 @@ export const ITEMS = {
       <rect x="64" y="30" width="26" height="40" rx="5" fill="#c98f2c"/><path d="M90 35v30" stroke="#9be7ff" stroke-width="6" stroke-linecap="round"/>
     </g>`,
   },
+  honey: {
+    name: 'Honey Jar',
+    line: 'item_honey',
+    art: `<g stroke="${O}" stroke-width="3.500" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="26" y="34" width="48" height="52" rx="12" fill="#f6a52c"/><rect x="24" y="20" width="52" height="16" rx="5" fill="#fffaf0"/>
+      <path d="M50 46l12 7v14l-12 7-12-7v-14z" fill="#ffd54a"/>
+    </g>`,
+  },
+  muffin: {
+    name: 'Carrot Muffin',
+    line: 'item_muffin',
+    art: `<g stroke="${O}" stroke-width="3.500" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M28 56h44l-7 32H35z" fill="#f08aa6"/><path d="M38 58l3 28M50 58v28M62 58l-3 28" fill="none" stroke-width="2.500"/>
+      <path d="M22 56q-4-18 12-22q4-16 20-14q16 0 20 16q12 6 6 20z" fill="#e8a85a"/>
+      <path d="M44 26q4-10 12-6q-2 10-12 6z" fill="#ff8a3a"/><path d="M52 18q2-8 8-8" fill="none" stroke="#6dbb5a"/>
+    </g>`,
+  },
   lantern: {
     name: 'Lantern',
     line: 'item_lantern',

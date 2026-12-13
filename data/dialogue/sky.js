@@ -13,7 +13,6 @@ export default {
   ollie_map_done: ['ollie', 'There it is! Meadow Hills, straight ahead! Hold on to your hat!'],
   ollie_travel: ['ollie', "And from now on, tap my balloon button any time. I'll fly you anywhere we have been!"],
   ollie_after: ['ollie', 'Just tap the balloon button when you want a ride.'],
-  biscuit_meadow_soon: ['biscuit', 'That is the end of our adventure so far. Meadow Hills is coming soon! Until then, we can fly back and keep exploring.'],
   biscuit_travel: ['biscuit', 'Where shall we fly?'],
   biscuit_rain: ['biscuit', "Hey! I'm a cat, not a fish!"],
   biscuit_more_bags: ['biscuit', "Let's balance some more sandbags, just for fun!"],

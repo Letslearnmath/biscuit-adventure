@@ -1,7 +1,8 @@
 # DESIGN.md — Biscuit and the Lantern Festival
 
-> Status: **Phase 3b built (Sky Islands), awaiting tablet test.** Phases 2 and
-> 3a (Village, Seaside Cliffs) were tested on a tablet and approved.
+> Status: **Phase 3c built (Meadow Hills), awaiting tablet test.** Phases 2,
+> 3a and 3b (Village, Seaside Cliffs, Sky Islands) were tested on a tablet
+> and approved.
 > Phase 1 design approved 2026-12-12, including every item then marked
 >; those are now decisions (section 12).
 > This file is the source of truth for the game. Read it at the start of every
@@ -136,7 +137,19 @@ a location can be done in any order unless noted.
   (counting) earns the Honey Jar. Give it to Rosie.
 - **Reward:** Carrot Muffin.
 - **Click surprises:** steam that forms shapes, a dancing spatula, cows that
-  moo in harmony, a sneezing dandelion that scatters seeds.
+  moo in harmony, a sneezing dandelion that scatters seeds. Built extra: the
+  truck's horn.
+- **As built:** after Cloud Map, Ollie flies Biscuit to the Food Truck
+  Clearing and Rosie talks automatically. The clock sign starts Open Sign;
+  until it is solved the pot and cash box only get a reminder. Then the pot
+  starts Recipe Cards and the cash box starts Make Change, in either order.
+  When both are done Rosie asks for honey. In the village, Bea now hovers at
+  her stand (the "Back soon!" sign is gone); the first tap is her
+  introduction and the next starts Bee Count, which earns the Honey Jar.
+  Dragging the honey onto Rosie earns the Carrot Muffin. On the Hillside
+  (right arrow from the clearing) Moe sleeps in front of his tunnel; dragging
+  the muffin onto him wakes him and he steps aside. Until Under the Hills is
+  built, the tunnel shows the "More coming soon!" card.
 
 ### 4.5 Under the Hills — Moe
 
@@ -300,11 +313,25 @@ addition and subtraction, place value, comparing, money, time.
   card is read aloud only when the child taps it or in a hint, so a
   non-reader can always succeed. Tier 1 cards are single sight words in
   lower case (red, blue, big, little, up, down, "go up", "big red").
-- **Recipe Cards:** order card is spoken and shown; drag ingredients to the pot.
-  The pot counts aloud as items drop in.
-- **Make Change:** drag coins to the customer's paw; running total shown as
-  dots (Tier 1) or cents (Tiers 2–3). Tier 3 change is modelled as counting up.
-- **Open Sign:** drag the clock hands (snap to hour / half hour).
+- **Recipe Cards:** a written order card; drag food from the shelf baskets
+  into the pot, the right number of times. The pot counts aloud. A food
+  that is not on the order, or one too many, hops back out. Like Cloud Map,
+  the card is read aloud only on a tap or in a hint. Tier 1 cards use
+  numerals and a small picture ("2 red apples"); Tier 2 uses number words
+  ("Add one egg and three nuts."); Tier 3 uses digraph and blend words
+  ("Fetch two fish and crush the fresh cherries.").
+- **Make Change:** a customer picture, the item and a price tag. Tap coins in
+  the tray to put them on the mat, tap a coin on the mat to take it back,
+  ring the bell to check. Any mix of coins that adds up is right. Tier 1
+  shows no running total (it is a counting task); Tiers 2-3 show the total
+  in cents. Tier 3 steps 2-3 are change from 50 cents and from 100 cents,
+  with a count-up hint. Coins are labelled with their value.
+- **Open Sign:** the time to set is shown as a digital sign and spoken. Drag
+  the short hand to the hour; from Tier 2 the long hand can point to 12 or
+  6, and at half past the short hand sits halfway to the next number. Tap
+  the green sign to check. Tier 3 removes the numbers from the clock face.
+- **Bee Count:** tap each bee (or group of 2, 5 or 10) to send it into the
+  hive and hear the count; then tap the matching number out of three.
 - **Track Builder:** drag tens rods and ones cubes onto a track to match the
   target number; compare rounds ask "which tunnel is longer?"
 - **Station Signs:** drag a letter tile (or digraph tile) into the gap; the
@@ -350,7 +377,10 @@ addition and subtraction, place value, comparing, money, time.
   green, Under earthy plum, Garden indigo with warm lantern gold). Time of day
   moves from afternoon in the village to night in the garden.
 - Stage is 1024×768 logical units (4:3), scaled to fit, letterboxed with a
-  dark patterned border. Wagon bar occupies the bottom 112 units.
+  dark patterned border. Rolly is drawn at the bottom centre as an item bar:
+  a red wagon bed (356 x 84 units, wheels and handle showing) with three cream
+  slots. Items sit inside the slots at 60 units and grow to full size while
+  dragged, so nothing floats over the scene.
 - Tap targets ≥ 64 px at the smallest supported screen (768 px wide); drop
   zones are at least 1.5× the visual size of their target and snap.
 
@@ -568,3 +598,9 @@ Open risks to check on real tablets:
   syllables for the rest.
 - 2026-12-12 — Phase 3b built: Sky Islands (Balloon Dock, Cloud Sea), Ollie,
   Sandbag Balance, Cloud Map, balloon fast travel with picture map.
+- 2026-12-13 — Phase 3b tablet-tested and approved.
+- 2026-12-13 — Phase 3c built: Meadow Hills (Food Truck Clearing, Hillside),
+  Rosie, Bea and Moe, Open Sign, Recipe Cards, Make Change, Bee Count, Honey
+  Jar and Carrot Muffin, the honey errand back to the village.
+- 2026-12-13 — Rolly redrawn as a three-slot item bar (items used to sit above
+  the wagon and looked cluttered against the scene).

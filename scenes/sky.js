@@ -3,7 +3,6 @@ import { S, el, anim, tween, wait, rand, sparkles } from '../engine/svg.js';
 import { sfx } from '../engine/sfx.js';
 import { stage } from '../engine/stage.js';
 import { flag, setFlag } from '../engine/quests.js';
-import { showCard } from '../engine/ui.js';
 import { OLLIE } from '../characters/ollie.js';
 import { BISCUIT } from '../characters/biscuit.js';
 import { O, st, cloud, tuft } from './parts.js';
@@ -22,10 +21,6 @@ const envelope = (r) => `<circle r="${r}" fill="#ff9d4a" ${st} stroke-width="6"/
   <path d="M-${r * 0.7}-${r * 0.62}l${r * 0.3} ${r * 0.2}-${r * 0.14} ${r * 0.32}-${r * 0.34}-${r * 0.1}z" fill="#7cc8f2" ${st}/>
   <path d="M${r * 0.42} ${r * 0.34}l${r * 0.26}-${r * 0.1} ${r * 0.04} ${r * 0.34}-${r * 0.3} ${r * 0.08}z" fill="#62b865" ${st}/>
   <path d="M-${r * 0.3} ${r * 0.52}l${r * 0.3} ${r * 0.08}-${r * 0.06} ${r * 0.28}-${r * 0.3}-${r * 0.06}z" fill="#ff7a9a" ${st}/>`;
-const MEADOW_CARD = `<path d="M0 150q50-50 100-20t100-10v60H0z" fill="#8fd16f" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
-  <circle cx="150" cy="50" r="26" fill="#ffd54a" stroke="${O}" stroke-width="4"/><rect x="40" y="96" width="60" height="40" rx="6" fill="#e2473b" stroke="${O}" stroke-width="4"/>
-  <circle cx="54" cy="140" r="9" fill="#333"/><circle cx="88" cy="140" r="9" fill="#333"/><rect x="52" y="84" width="36" height="14" rx="3" fill="#fffaf0" stroke="${O}" stroke-width="3"/>
-  <text x="100" y="222" text-anchor="middle" font-size="30" fill="${O}">More coming soon!</text>`;
 
 // =====================================================================
 //  Quest logic
@@ -63,7 +58,7 @@ async function playCloudMap(game) {
     setFlag('balloonTravel');                 // the balloon button appears
     sfx('tada'); sparkles(stage.fx, 56, 56, 12, 70);
     await game.say('ollie_travel');
-    await showCard(MEADOW_CARD, 'biscuit_meadow_soon');
+    await game.goto('meadow');
   }
 }
 
@@ -243,7 +238,7 @@ const cloudsea = {
     { id: 'sheep', rect: [570, 472, 170, 100], surprise: sheepSurprise },
     { id: 'riders', rect: [280, 420, 210, 116], do: talkToOllie },
     { id: 'map', rect: [296, 548, 180, 106], do: playCloudMap },
-    { id: 'toMeadow', rect: [880, 136, 110, 84], arrow: 'right', when: () => flag('cloudMapDone'), do: () => showCard(MEADOW_CARD, 'biscuit_meadow_soon') },
+    { id: 'toMeadow', rect: [880, 136, 110, 84], arrow: 'right', when: () => flag('cloudMapDone'), goto: 'meadow' },
     { id: 'toDock', rect: [8, 584, 100, 90], arrow: 'down', goto: 'dock' },
   ],
   next() { return flag('cloudMapDone') ? 'toMeadow' : 'map'; },

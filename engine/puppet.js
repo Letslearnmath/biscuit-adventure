@@ -38,6 +38,8 @@ export function createPuppet(def, parent) {
     get x() { return x; }, get y() { return y; }, get dir() { return dir; }, get scale() { return s; },
     setPos(nx, ny, ns = s) { x = nx; y = ny; s = ns; place(); return p; },
     face(d) { dir = d < 0 ? -1 : 1; place(); return p; },
+    /** Hold a pose class on the figure, e.g. sleep(true) keeps the eyes shut. */
+    sleep(on) { react.classList.toggle('asleep', !!on); return p; },
     /** Mouth flaps while `on` is true. */
     talk(on) {
       clearInterval(talkT); talkT = null;
