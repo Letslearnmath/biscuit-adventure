@@ -2,6 +2,7 @@
 // otherwise the Web Speech API. Also drives the word-highlighted captions.
 import { stage } from './stage.js';
 import { wait } from './svg.js';
+import { phoneme, canSynthPhoneme } from './sfx.js';
 
 export const speechSettings = { captions: true, volume: 0.8 };
 const hooks = { talk() {} };            // (who, on) -> start/stop a puppet's mouth
@@ -151,6 +152,19 @@ function playClip(url, toks, from, to) {
 /** True while a line is being spoken (or about to be). */
 export function isSpeaking() { return curWho !== null || cancelCurrent !== null; }
 
+// ---- output: synthesized letter sound (see sfx.js) ----
+function playSynth(name, toks, from) {
+  return new Promise((res) => {
+    const h = phoneme(name);
+    if (!h) { res(true); return; }
+    highlight(toks, from);
+    let done = false;
+    const finish = (ok) => { if (done) return; done = true; clearTimeout(timer); cancelCurrent = null; res(ok); };
+    const timer = setTimeout(() => finish(true), h.ms + 60);
+    cancelCurrent = () => { h.stop(); finish(false); };
+  });
+}
+
 export function stopSpeech() {
   token++;
   if (cancelCurrent) { wasSpeaking = true; cancelCurrent(); }
@@ -175,13 +189,18 @@ export async function speak(who, segs, opts = {}) {
   if (my !== token) return false;
   curWho = who; hooks.talk(who, true);
   let ok = true;
-  if (!urls.some(Boolean)) {
-    ok = await tts(who, segs.map((s) => s.text).join(' '), toks, 0, toks.length);
-  } else {
-    for (let i = 0; i < segs.length && ok && my === token; i++) {
-      const from = toks.findIndex((t) => t.seg === i);
-      let to = from; while (to < toks.length && toks[to].seg === i) to++;
-      ok = urls[i] ? await playClip(urls[i], toks, from, to) : await tts(who, segs[i].text, toks, from, to);
+  // Each segment plays as a recording, a synthesized letter sound, or text-to-speech.
+  // Neighbouring text-to-speech segments are spoken together so sentences flow.
+  const mode = segs.map((s, i) => (urls[i] ? 'clip' : s.synth && speechSettings.volume > 0 && canSynthPhoneme(s.synth) ? 'synth' : 'tts'));
+  const tokRange = (i) => { const from = toks.findIndex((t) => t.seg === i); let to = from; while (to < toks.length && toks[to].seg === i) to++; return [from, to]; };
+  for (let i = 0; i < segs.length && ok && my === token;) {
+    const [from, to] = tokRange(i);
+    if (mode[i] === 'clip') { ok = await playClip(urls[i], toks, from, to); i++; }
+    else if (mode[i] === 'synth') { ok = await playSynth(segs[i].synth, toks, from); if (ok && i + 1 < segs.length) await wait(90); i++; }
+    else {
+      let j = i; while (j + 1 < segs.length && mode[j + 1] === 'tts') j++;
+      ok = await tts(who, segs.slice(i, j + 1).map((s) => s.text).join(' '), toks, from, tokRange(j)[1]);
+      i = j + 1;
     }
   }
   if (my !== token) return false;

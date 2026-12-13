@@ -162,6 +162,7 @@ async function flowerSurprise(game, root) {
 }
 
 const square = {
+  area: 'village', outdoor: true,
   ground: 650, scale: 0.78,
   entries: { default: [150, 1], postoffice: [250, 1], street: [110, 1], cliffs: [900, -1] },
   art: squareArt,
@@ -262,6 +263,7 @@ async function lampSurprise(game, root) {
 }
 
 const postoffice = {
+  area: 'village',
   ground: 664, scale: 0.9,
   entries: { default: [150, 1] },
   actors: [{ def: PIP, x: 330, y: 506, scale: 1.12, slot: '#slot-pip' }],
@@ -345,6 +347,7 @@ async function tulipSurprise(game, root) {
 }
 
 const street = {
+  area: 'village', outdoor: true,
   ground: 660, scale: 0.8,
   entries: { default: [880, -1] },
   art: streetArt,

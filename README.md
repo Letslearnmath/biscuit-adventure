@@ -4,10 +4,11 @@ An original point-and-click learning adventure for tablets, for children ages 5�
 (K–2 phonics, reading and math). Plain HTML, CSS and JavaScript modules — no build
 step, no dependencies, works offline once installed.
 
-**Current build: Phase 3a** — Maple Hollow Village (Pip; Mail Sort, House
-Numbers) and Seaside Cliffs (Captain Clementine; Stair Steps, Signal Light).
-The rope ladder to the Sky Islands shows a "More coming soon!" card until that
-area is built. See `DESIGN.md` for the full plan.
+**Current build: Phase 3b** — Maple Hollow Village (Pip; Mail Sort, House
+Numbers), Seaside Cliffs (Captain Clementine; Stair Steps, Signal Light) and
+Sky Islands (Ollie; Sandbag Balance, Cloud Map, balloon fast travel). The
+signpost cloud toward Meadow Hills shows a "More coming soon!" card until
+that area is built. See `DESIGN.md` for the full plan.
 
 ## Run it on your computer
 
@@ -31,7 +32,7 @@ Then open <http://localhost:8000/>. Any static server works.
 All paths are relative, so it works from the `/<repo-name>/` sub-path.
 
 **When you publish a change,** bump `VERSION` at the top of `sw.js` (for example
-`v3-cliffs` → `v4-sky`). Tablets that already installed the game pick up the
+`v4-sky` → `v5-meadow`). Tablets that already installed the game pick up the
 new version the next time they open it while online (it may take one more
 launch to appear).
 
@@ -67,8 +68,11 @@ game plays it instead of text-to-speech — no code changes.
 | Numbers | `num_1.mp3` … `num_100.mp3` | — |
 | Letter sounds | `ph_b.mp3`, `ph_sh.mp3`, `ph_a.mp3` | `PHONEMES` in `/data/words.js` |
 
-Record the **letter sounds first**: built-in voices cannot say isolated sounds
-like /b/ or /sh/ cleanly, so the game uses rough stand-ins until recordings exist.
+Record the **letter sounds first**. Built-in voices cannot say isolated sounds
+(they spell "sss" out as "S, S, S"), so until recordings exist the game makes
+the hissing sounds (s, sh, f, th, x) and short a / short i itself, and uses
+syllables with a small "uh" ("buh", "muh") for the other consonants. About 30
+short clips, recorded on a phone and saved as MP3, replace all of that.
 Lines made of several pieces (a carrier phrase plus a word or number) play piece
 by piece once any piece has a recording, so record whole sets together.
 
@@ -93,6 +97,22 @@ logic), its puzzle modules and a dialogue file; register them in
 
 **Adding a word:** add it to `data/words.js` and draw its picture in
 `data/pictures.js`.
+
+## What to test on the tablet (Phase 3b: Sky Islands)
+
+- Letter sounds first: in Mail Sort (Kindergarten) tap the "s" and "f"
+  cubbies, and play Signal Light at 1st grade. "s" should now hiss, and no
+  sound should be spelled out as letter names.
+- Climb the rope ladder at the cliffs (or grown-ups' menu → Jump to an area →
+  Sky Islands). Ollie explains; tap the balloon for Sandbag Balance.
+- Try a wrong number of bags: the balloon should overshoot or fall short,
+  then drift back.
+- Ollie flies you to the Cloud Sea; tap the map on the basket for Cloud Map.
+  Tap the card to hear it read.
+- After Cloud Map a balloon button appears top left: fly to the village and
+  back.
+- Surprises: rain cloud, bird, windsock (dock); rainbow, sleepy cloud, sheep
+  cloud (cloud sea).
 
 ## What to test on the tablet (Phase 3a: Seaside Cliffs)
 

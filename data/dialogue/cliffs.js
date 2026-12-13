@@ -21,7 +21,6 @@ export default {
   ollie_ahoy: ['ollie', "Hello down there! I'm Ollie! Grab the ladder and climb aboard!"],
   biscuit_spy_02: ['biscuit', "A rope ladder! That's our way up to the Sky Islands."],
   biscuit_lookout_after: ['biscuit', "I can see Ollie's balloon from here."],
-  biscuit_soon: ['biscuit', 'That is the end of our adventure so far. The Sky Islands are coming soon! Until then, we can keep exploring.'],
   biscuit_myhat: ['biscuit', 'Hey! My hat!'],
   biscuit_bottle: ['biscuit', 'A message in a bottle! It says, see you at the Lantern Festival.'],
   biscuit_splash: ['biscuit', 'Whoa! That wave was paw-sitively soggy!'],

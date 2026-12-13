@@ -1,7 +1,7 @@
 # DESIGN.md — Biscuit and the Lantern Festival
 
-> Status: **Phase 3a built (Seaside Cliffs), awaiting tablet test.** Phase 2
-> (Maple Hollow Village) was tested on a tablet and approved 2026-12-12.
+> Status: **Phase 3b built (Sky Islands), awaiting tablet test.** Phases 2 and
+> 3a (Village, Seaside Cliffs) were tested on a tablet and approved.
 > Phase 1 design approved 2026-12-12, including every item then marked
 >; those are now decisions (section 12).
 > This file is the source of truth for the game. Read it at the start of every
@@ -113,7 +113,16 @@ a location can be done in any order unless noted.
   fast travel between all visited areas (a balloon icon appears in every
   exterior scene; tapping it opens a picture map).
 - **Click surprises:** puffy cloud that rains on Biscuit, bird that lands on the
-  balloon, rainbow that plays a scale, sleepy cloud that snores.
+  balloon, rainbow that plays a scale, sleepy cloud that snores. Built extras:
+  windsock (dock) and a sheep-shaped cloud that baas (cloud sea).
+- **As built:** the rope ladder leads to the Balloon Dock, where Ollie talks
+  automatically. Tapping the balloon starts Sandbag Balance; solving it lifts
+  the balloon and Ollie flies Biscuit into the Cloud Sea (Biscuit rides in
+  the basket and does not walk there). The map on the basket starts Cloud
+  Map. Solving it earns balloon fast travel: a balloon button appears in the
+  top-left corner of every outdoor screen and opens a picture map of visited
+  areas. Until Meadow Hills is built, the signpost cloud shows the "More
+  coming soon!" card.
 
 ### 4.4 Meadow Hills — Rosie (and Bea, back in the village)
 
@@ -279,11 +288,18 @@ addition and subtraction, place value, comparing, money, time.
   with ___?" and names each picture as it pulses. Blending: the lamp flashes
   once per sound; the pictures are named only in the first hint. Tapping the
   lamp or the replay button repeats the signal.
-- **Sandbag Balance:** a vertical altitude meter with a target marker; tap
-  "add bag" / "drop bag" (or drag bags), balloon rises and sinks live, then tap
-  the bell to confirm.
-- **Cloud Map:** an instruction card is spoken and shown; tap the destination
-  (Tier 3: two taps in order).
+- **Sandbag Balance:** an altitude meter shows where the balloon is and a star
+  where it must go. The child chooses how many bags to drop (float up) or
+  add (sink down), then taps the green button; the balloon moves that many
+  steps, so a wrong answer is seen as overshooting or falling short before it
+  drifts back. Tiers 1-2: tap any of ten pictured bags. Tier 3: tap a big
+  ten-bag and a small one-bag to build the number (tap a pile to take one
+  back). The third hint picks the bags and leaves only the button.
+- **Cloud Map:** a written direction card; tap the place (Tier 3: two places
+  in order, and the little balloon flies along). Reading comes first: the
+  card is read aloud only when the child taps it or in a hint, so a
+  non-reader can always succeed. Tier 1 cards are single sight words in
+  lower case (red, blue, big, little, up, down, "go up", "big red").
 - **Recipe Cards:** order card is spoken and shown; drag ingredients to the pot.
   The pot counts aloud as items drop in.
 - **Make Change:** drag coins to the customer's paw; running total shown as
@@ -365,6 +381,9 @@ an outer `<g>`.
   boats, twinkling lights), at most ~8 animated elements at once.
 - Scene change: Biscuit hops to the edge → circle wipe closes on Biscuit →
   opens on the new scene.
+- Balloon fast travel (after Cloud Map): a balloon button, top left, in scenes
+  marked `outdoor`; the map lists areas from `data/areas.js` and opens those
+  with a `visited_<area>` flag.
 - Idle nudge: after 15 s without input, the next relevant hotspot glows
   gently. After 30 s, Biscuit says one spoken nudge. The clock restarts on
   every touch and when speech ends, never fires while anything is being said
@@ -385,9 +404,13 @@ an outer `<g>`.
 - **Generated lines** (e.g. "Which picture rhymes with *boat*?") are built from
   a carrier phrase ID plus word clip IDs (`word_boat`), played in sequence, so
   recordings can cover generated content too.
-- **Phoneme sounds:** text-to-speech cannot reliably say isolated sounds such
-  as /s/ or /sh/. Sounds have IDs `ph_s`, `ph_sh`, … (about 40). See section 12,
-  decision 1.
+- **Letter sounds** have IDs `ph_s`, `ph_sh`, … and are produced, in order of
+  preference, by (1) a recording `audio/ph_<sound>.mp3`; (2) a sound
+  synthesized in the browser for the ones text-to-speech cannot say: the
+  hisses s, sh, f, th, x and the short vowels a and i; (3) a text-to-speech
+  stand-in. Rule: a stand-in must be a readable syllable ("buh", "muh",
+  "eh"), never a vowel-less run like "sss", which voices spell out as
+  "S, S, S". See section 12, decision 1.
 - **Voices:** best available local English voice, rate ~0.9; each character
   gets a pitch offset so they sound different.
 - **Captions:** shown in a speech bubble strip with the current word
@@ -489,10 +512,11 @@ add recorded audio, install on a tablet.
 
 Approved 2026-12-12:
 
-1. **Phoneme sounds (highest risk).** Isolated sounds use a tuned table of
-   text-to-speech stand-ins (`PHONEMES` in `data/words.js`). The ~30 `ph_*`
-   clips are the first things worth recording; phonics hints are limited
-   until then. Signal Light (Phase 3) depends on this most.
+1. **Letter sounds (highest risk).** Tablet testing showed voices spelling
+   out "sss" as "S, S, S". Fixed 2026-12-12 as described in section 7.4.
+   Remaining weak points until recordings exist: voiced consonants carry a
+   small "uh" ("muh", "luh"), and the synthesized short a and short i sound
+   robotic. The ~30 `ph_*` clips are still the first things worth recording.
 2. **Title:** "Biscuit and the Lantern Festival".
 3. **Screen split:** 13 screens as listed in section 4.
 4. **Cliffs → Sky route:** rope ladder from Ollie's balloon after using the
@@ -515,6 +539,9 @@ Rules learned from testing:
 - Anything that replaces saved state (reset) must also replace `game.state`,
   because the page-hide autosave writes whatever is in memory.
 - Unbuilt exits must show the "More coming soon!" card, never just a line.
+- Text handed to text-to-speech must always be a readable word or syllable.
+- Scenes where Biscuit rides instead of walking have no `entries`; use
+  `game.biscuit || game.actors.biscuit` for his reactions there.
 
 Open risks to check on real tablets:
 
@@ -536,3 +563,8 @@ Open risks to check on real tablets:
   Engine: multi-step rounds, spoken prompt sequences, puzzle actors and
   speakers, per-character voices, up/down arrows, conditional actors, iris
   view, "coming soon" card.
+- 2026-12-12 — Phase 3a tablet-tested and approved. Fixed letter sounds being
+  spelled out ("S, S, S"): synthesized hisses and short a / i, readable
+  syllables for the rest.
+- 2026-12-12 — Phase 3b built: Sky Islands (Balloon Dock, Cloud Sea), Ollie,
+  Sandbag Balance, Cloud Map, balloon fast travel with picture map.

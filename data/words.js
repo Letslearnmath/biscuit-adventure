@@ -50,11 +50,18 @@ export const wordInfo = (word) => WORDS.find((x) => x.w === word);
 // Letter pairs that look or sound alike; kept apart at the easiest step.
 export const CONFUSABLE = [['b', 'p'], ['b', 'd'], ['d', 't'], ['m', 'n'], ['f', 'v'], ['c', 'j'], ['s', 'f'], ['p', 'd']];
 
-// Text-to-speech stand-ins for isolated sounds. These are approximations:
-// record audio/ph_<sound>.mp3 (e.g. ph_s.mp3, ph_sh.mp3) for clean sounds.
+// How isolated letter sounds are produced, in order of preference:
+//   1. a recording: audio/ph_<sound>.mp3 (e.g. ph_s.mp3, ph_sh.mp3) — always best;
+//   2. a synthesized sound for the ones in SYNTH_PHONEMES (hisses and the two
+//      short vowels text-to-speech has no word for) — see engine/sfx.js;
+//   3. the text-to-speech stand-in below.
+// RULE: every stand-in must be something a voice reads as a word or syllable.
+// Never use vowel-less runs like "sss" or "mmm": voices spell those out
+// ("S, S, S"). The consonant stand-ins therefore carry a small "uh".
 export const PHONEMES = {
-  b: 'buh', c: 'kuh', d: 'duh', f: 'fff', g: 'guh', h: 'huh', j: 'juh', k: 'kuh', l: 'lll', m: 'mmm',
-  n: 'nnn', p: 'puh', r: 'rrr', s: 'sss', t: 'tuh', v: 'vvv', w: 'wuh', x: 'ks', y: 'yuh', z: 'zzz',
-  a: 'aah', e: 'eh', i: 'ih', o: 'awe', u: 'uh',
-  sh: 'shh', ch: 'chuh', th: 'thh', ll: 'lll', ar: 'are',
+  b: 'buh', c: 'kuh', d: 'duh', f: 'fuh', g: 'guh', h: 'huh', j: 'juh', k: 'kuh', l: 'luh', m: 'muh',
+  n: 'nuh', p: 'puh', r: 'ruh', s: 'suh', t: 'tuh', v: 'vuh', w: 'wuh', x: 'kuh suh', y: 'yuh', z: 'zuh',
+  a: 'ah', e: 'eh', i: 'ih', o: 'ah', u: 'uh',
+  sh: 'shuh', ch: 'chuh', th: 'thuh', ll: 'luh', ar: 'are',
 };
+export const SYNTH_PHONEMES = new Set(['s', 'sh', 'f', 'th', 'x', 'a', 'i']);

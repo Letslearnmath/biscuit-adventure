@@ -6,7 +6,6 @@ import { flag, setFlag } from '../engine/quests.js';
 import { addItem, hasItem } from '../engine/inventory.js';
 import { iris } from '../engine/transitions.js';
 import { setVoice } from '../engine/speech.js';
-import { showCard } from '../engine/ui.js';
 import { CLEMENTINE } from '../characters/clementine.js';
 import { ITEMS } from '../data/items.js';
 import { O, st, cloud, tuft } from './parts.js';
@@ -213,11 +212,6 @@ async function bottleSurprise(game, root) {
   if (cork.getAnimations) cork.getAnimations().forEach((a) => a.cancel());
 }
 
-const BALLOON_CARD = `<circle cx="100" cy="70" r="62" fill="#ff9d4a" stroke="${O}" stroke-width="5"/><path d="M100 8q-36 62 0 124q36-62 0-124z" fill="#ffd54a" stroke="${O}" stroke-width="3"/>
-  <path d="M70 126l12 26M130 126l-12 26" stroke="${O}" stroke-width="3"/><rect x="80" y="150" width="40" height="28" rx="5" fill="#a8713f" stroke="${O}" stroke-width="4"/>
-  <g fill="#fff"><ellipse cx="14" cy="150" rx="34" ry="14"/><ellipse cx="188" cy="110" rx="30" ry="12"/></g>
-  <text x="100" y="222" text-anchor="middle" font-size="30" fill="${O}">More coming soon!</text>`;
-
 async function useSpyglass(game) {
   const root = game.root, balloon = root.querySelector('#balloon'), ladder = root.querySelector('#ladder');
   await game.biscuit.walkTo(470);
@@ -237,6 +231,7 @@ async function useSpyglass(game) {
 }
 
 const cliffs = {
+  area: 'cliffs', outdoor: true,
   ground: 656, scale: 0.78,
   entries: { default: [100, 1], stairs: [250, 1] },
   art: cliffsArt,
@@ -261,7 +256,7 @@ const cliffs = {
       do: (game) => game.say(flag('skyOpen') ? 'biscuit_lookout_after' : 'biscuit_lookout_locked'),
       accepts: { spyglass: (game) => (flag('skyOpen') ? game.say('biscuit_lookout_after') : useSpyglass(game)) },
     },
-    { id: 'ladder', rect: [764, 262, 72, 372], walkX: 740, when: () => flag('skyOpen'), do: () => showCard(BALLOON_CARD, 'biscuit_soon') },
+    { id: 'ladder', rect: [764, 262, 72, 372], walkX: 740, when: () => flag('skyOpen'), goto: 'dock' },
     { id: 'toVillage', rect: [8, 572, 100, 90], arrow: 'left', walkX: 46, goto: 'square' },
   ],
   next() {
@@ -317,6 +312,7 @@ async function spiderSurprise(game, root) {
 }
 
 const stairs = {
+  area: 'cliffs',
   ground: 668, scale: 0.9,
   entries: { default: [130, 1], lamproom: [720, -1] },
   actors: [{ def: CLEMENTINE, x: 330, y: 662, scale: 1, slot: '#slot-clem', when: () => !flag('stairStepsDone') }],
@@ -387,6 +383,7 @@ async function pennantSurprise(game, root) {
 }
 
 const lamproom = {
+  area: 'cliffs',
   ground: 668, scale: 0.9,
   entries: { default: [130, 1] },
   actors: [{ def: CLEMENTINE, x: 320, y: 662, scale: 1, slot: '#slot-clem' }],

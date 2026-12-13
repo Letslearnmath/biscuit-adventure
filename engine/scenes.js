@@ -2,6 +2,7 @@
 //   { art(game) -> SVG markup, ui:'scene'|'title', ground, scale,
 //     entries:{ default:[x,dir], <fromSceneId>:[x,dir] },   // where Biscuit appears
 //     actors:[{ def, x, y, scale, slot, when?(game) }], hotspots:[...],
+//     area:'village', outdoor:true   // which area this is; outdoor scenes show the balloon button
 //     update(root, game)   // sync art with quest flags
 //     next(game)           // id of the hotspot to hint at when idle
 //     onEnter(game, from)  // optional scripted arrival }
@@ -12,7 +13,7 @@ import { el, S, clamp } from './svg.js';
 import { createPuppet } from './puppet.js';
 import { mountHotspots, unmountHotspots, refreshHotspots, showGlow } from './hotspots.js';
 import { wipe } from './transitions.js';
-import { uiMode } from './ui.js';
+import { uiMode, setTravelButton } from './ui.js';
 import { idle } from './idle.js';
 import { saveState } from './save.js';
 import { stopSpeech, setVoice } from './speech.js';
@@ -29,6 +30,7 @@ export function refreshScene() {
   if (!cur) return;
   if (cur.def.update) cur.def.update(game.root, game);
   refreshHotspots();
+  setTravelButton(!!cur.def.outdoor && !!game.flags.balloonTravel);
 }
 
 function teardown() {
@@ -80,6 +82,8 @@ export async function gotoScene(id, from = cur ? cur.id : null) {
 
   if (def.update) def.update(root, game);
   mountHotspots(def, root);
+  if (def.area) { game.currentArea = def.area; game.flags[`visited_${def.area}`] = true; }
+  setTravelButton(!!def.outdoor && !!game.flags.balloonTravel);
   uiMode(def.ui || 'scene');
   if (def.ui !== 'title') { game.state.scene = id; saveState(game.state); }
   armIdle();
