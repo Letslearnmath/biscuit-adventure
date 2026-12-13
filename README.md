@@ -1,0 +1,110 @@
+# Biscuit and the Lantern Festival
+
+An original point-and-click learning adventure for tablets, for children ages 5–8
+(K–2 phonics, reading and math). Plain HTML, CSS and JavaScript modules — no build
+step, no dependencies, works offline once installed.
+
+**Current build: Phase 2** — title screen, Biscuit and Rolly, and Maple Hollow
+Village (Village Square, Post Office, Maple Street) with Pip and two puzzles,
+Mail Sort and House Numbers. See `DESIGN.md` for the full plan.
+
+## Run it on your computer
+
+ES modules and the service worker need a web server (opening `index.html`
+directly from the file system will not work). From this folder:
+
+```
+python3 -m http.server 8000
+```
+
+Then open <http://localhost:8000/>. Any static server works.
+
+## Deploy to GitHub Pages
+
+1. Create a repository on GitHub and push this folder's contents to the `main` branch
+   (keep `index.html` at the top level, and keep the empty `.nojekyll` file).
+2. In the repository: **Settings → Pages → Build and deployment → Source: Deploy
+   from a branch**, branch `main`, folder `/ (root)`, then **Save**.
+3. After a minute the game is live at `https://<your-user>.github.io/<repo-name>/`.
+
+All paths are relative, so it works from the `/<repo-name>/` sub-path.
+
+**When you publish a change,** bump `VERSION` at the top of `sw.js` (for example
+`v2-village` → `v3-cliffs`). Tablets that already installed the game pick up the
+new version the next time they open it while online (it may take one more
+launch to appear).
+
+## Install on a tablet
+
+- **iPad (Safari):** open the game's address, tap **Share → Add to Home Screen**.
+  Launch it from the new icon; it opens full screen. Hold the tablet sideways.
+- **Android (Chrome):** open the address, then **⋮ → Add to Home screen / Install app**.
+
+Open it once while online so everything is saved for offline play. Sound starts
+after the first tap on "Tap to Play!".
+
+Voices come from the tablet's built-in text-to-speech. On an iPad you can pick a
+nicer voice under **Settings → Accessibility → Spoken Content → Voices → English**
+(downloading an "Enhanced" voice helps).
+
+## Grown-ups' menu
+
+Press and hold the gear in the top-right corner for 3 seconds. From there you can
+set the grade level (Kindergarten / 1st / 2nd), turn captions on or off, change
+the volume, jump to an area, or reset progress. Progress saves automatically on
+the device.
+
+## Add recorded voices (optional)
+
+Every spoken line has an ID. Put an MP3 named `<id>.mp3` in `/audio/` and the
+game plays it instead of text-to-speech — no code changes.
+
+| Kind | File name | Where the IDs are |
+|---|---|---|
+| Story and instruction lines | `pip_intro_01.mp3`, `ms_intro.mp3` | `/data/dialogue/*.js` |
+| Words inside generated lines | `word_bug.mp3` | `/data/words.js` |
+| Numbers | `num_1.mp3` … `num_100.mp3` | — |
+| Letter sounds | `ph_b.mp3`, `ph_sh.mp3`, `ph_a.mp3` | `PHONEMES` in `/data/words.js` |
+
+Record the **letter sounds first**: built-in voices cannot say isolated sounds
+like /b/ or /sh/ cleanly, so the game uses rough stand-ins until recordings exist.
+Lines made of several pieces (a carrier phrase plus a word or number) play piece
+by piece once any piece has a recording, so record whole sets together.
+
+## Project layout
+
+```
+index.html, manifest.json, sw.js     app shell and PWA files
+css/style.css                        layout and shared animations
+engine/                              reusable engine (no location-specific code)
+scenes/                              one data module per location
+puzzles/                             one module per puzzle template
+characters/                          SVG puppets
+data/                                word bank, pictures, items, dialogue
+audio/                               optional recordings
+icons/                               app icons
+```
+
+**Adding a location:** write `scenes/<name>.js` (art, actors, hotspots, quest
+logic), its puzzle modules and a dialogue file; register them in
+`engine/main.js`; add the new files to `SHELL` in `sw.js`; mark the area
+`ready` in `data/areas.js`.
+
+**Adding a word:** add it to `data/words.js` and draw its picture in
+`data/pictures.js`.
+
+## What to test on the tablet (Phase 2)
+
+- Tap to Play starts sound; Biscuit's intro is spoken with highlighted captions.
+- Tap the door → Pip explains → cubbies start Mail Sort; the cart on Maple
+  Street (left arrow from the square) starts House Numbers.
+- Wrong answers three times in a row: kind reaction, hint, glow, then only the
+  right choice left.
+- After both puzzles Pip gives the Coast Map; drag it from the wagon onto the
+  signpost in the square.
+- Surprises: weathervane, mailbox, fountain, flowerpot (square); hanging lamp,
+  bell, stamp (post office); window cat, bird, tulips (street); Biscuit himself.
+- Leave it alone for 15 seconds: the next thing to tap glows.
+- Try each grade level in the grown-ups' menu.
+- Add to home screen, switch on airplane mode, and play again.
+- Close and reopen: progress is kept.

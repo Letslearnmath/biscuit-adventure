@@ -1,0 +1,105 @@
+/* Biscuit and the Lantern Festival — global styles and shared animations */
+html, body {
+  margin: 0; width: 100%; height: 100%; overflow: hidden;
+  position: fixed; top: 0; left: 0;
+  background: #1d1530;
+  overscroll-behavior: none; touch-action: none;
+  -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+  font-family: "Trebuchet MS", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+body { background: radial-gradient(circle at 50% 40%, #33265c, #150f26); }
+#stage { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); overflow: hidden; background: #1d1530; font-size: 16px; }
+#svg { display: block; width: 100%; height: 100%; touch-action: none; }
+#svg text { pointer-events: none; font-family: inherit; font-weight: bold; }
+.hot { cursor: pointer; }
+body.paused * { animation-play-state: paused !important; }
+
+/* ---------- puppets ---------- */
+.p-breathe { animation: breathe 3.6s ease-in-out infinite; transform-origin: 0px 0px; }
+@keyframes breathe { 50% { transform: scale(1.02, 1.025); } }
+.p-eyes { transition: transform .07s; }
+.blink .p-eyes { transform: scaleY(.1); }
+.p-tail { animation: swish 4.5s ease-in-out infinite; }
+@keyframes swish { 0%, 58%, 100% { transform: rotate(0deg); } 70% { transform: rotate(13deg); } 85% { transform: rotate(-8deg); } }
+.p-ear.twitch { animation: twitch .35s; }
+@keyframes twitch { 50% { transform: rotate(-16deg); } }
+.p-mouth-open { display: none; }
+.mouth-open .p-mouth-open { display: inline; }
+.mouth-open .p-mouth-closed { display: none; }
+.p-head { transition: transform .25s; }
+.tilt .p-head { transform: rotate(13deg); }
+.wave .p-arm { animation: wave .5s ease-in-out 3; }
+@keyframes wave { 50% { transform: rotate(-70deg); } }
+.p-react { transform-origin: 0px 0px; }
+.react-bounce { animation: rbounce .5s; }
+@keyframes rbounce { 20% { transform: scale(1.18, .78); } 50% { transform: translateY(-26px) scale(.9, 1.14); } 80% { transform: scale(1.06, .95); } }
+.react-dance { animation: rdance 1.3s; }
+@keyframes rdance {
+  10% { transform: translateY(-30px) rotate(-10deg); } 22% { transform: scale(1.1, .9); }
+  36% { transform: translateY(-30px) rotate(10deg); } 48% { transform: scale(1.1, .9); }
+  64% { transform: translateY(-40px) rotate(-8deg) scale(.95, 1.08); } 80% { transform: scale(1.12, .86); }
+}
+
+/* ---------- ambient ---------- */
+.drift { animation: drift 80s linear infinite; }
+@keyframes drift { from { transform: translateX(-260px); } to { transform: translateX(1280px); } }
+.sway { animation: sway 4s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+.bob { animation: bob 3s ease-in-out infinite alternate; }
+@keyframes bob { from { transform: translateY(-5px); } to { transform: translateY(5px); } }
+.twinkle { animation: twinkle 2.4s ease-in-out infinite alternate; }
+@keyframes twinkle { from { opacity: .35; } to { opacity: 1; } }
+.pulse { animation: pulse 1.2s ease-in-out infinite alternate; }
+@keyframes pulse { from { transform: scale(1); } to { transform: scale(1.08); } }
+.flow { animation: flow 1s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -24; } }
+.puff { animation: puff 5s ease-out infinite; }
+@keyframes puff { 0% { transform: translateY(0) scale(.5); opacity: 0; } 15% { opacity: .8; } 100% { transform: translateY(-90px) scale(1.5); opacity: 0; } }
+.hintglow { animation: hintglow 1.1s ease-in-out infinite alternate; pointer-events: none; }
+@keyframes hintglow { from { opacity: .15; transform: scale(.92); } to { opacity: .9; transform: scale(1.06); } }
+.arrow { animation: nudge 1s ease-in-out infinite alternate; pointer-events: none; }
+@keyframes nudge { from { transform: translateX(-5px); } to { transform: translateX(6px); } }
+.shake { animation: shake .4s; }
+@keyframes shake { 20% { transform: translateX(-10px); } 40% { transform: translateX(10px); } 60% { transform: translateX(-7px); } 80% { transform: translateX(6px); } }
+.dim { opacity: .28; transition: opacity .4s; pointer-events: none; }
+.spark { animation: spark .7s ease-out forwards; pointer-events: none; }
+@keyframes spark { from { transform: scale(.2) rotate(0deg); opacity: 1; } to { transform: scale(1.3) rotate(90deg); opacity: 0; } }
+
+/* ---------- captions ---------- */
+#captions {
+  position: absolute; left: 50%; top: 1em; transform: translateX(-50%);
+  width: -webkit-max-content; width: max-content; max-width: 66%;
+  background: rgba(255, 250, 240, .95); color: #5a3a22;
+  border: .18em solid #5a3a22; border-radius: 1.1em;
+  padding: .3em .9em; font-size: 1.5em; line-height: 1.28; font-weight: bold; text-align: center;
+  pointer-events: none; opacity: 0; transition: opacity .2s;
+}
+#captions.on { opacity: 1; }
+#captions.off { display: none; }
+#captions span { border-radius: .3em; padding: 0 .08em; }
+#captions span.now { background: #ffd54a; color: #3a2412; }
+
+/* ---------- parent menu ---------- */
+#parent {
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(29, 21, 48, .82);
+  display: flex; align-items: center; justify-content: center; z-index: 5;
+}
+#parent[hidden] { display: none; }
+.pm { background: #fffaf0; color: #3a2412; border: .25em solid #5a3a22; border-radius: 1.5em; padding: 1.2em 1.6em; width: 44em; max-height: 92%; overflow: auto; font-size: 1.15em; touch-action: pan-y; }
+.pm h1 { margin: 0 0 .5em; font-size: 1.5em; }
+.pm h2 { margin: .9em 0 .35em; font-size: 1.05em; }
+.pm .row { display: flex; flex-wrap: wrap; gap: .5em; align-items: center; }
+.pm button { font: inherit; font-weight: bold; min-height: 3.6em; min-width: 5em; padding: .4em 1em; border-radius: .9em; border: .16em solid #5a3a22; background: #ffe9b8; color: #3a2412; }
+.pm button.sel { background: #5fb562; color: #fff; }
+.pm button.warn { background: #f7b0a3; }
+.pm button:disabled { opacity: .4; }
+.pm input[type=range] { flex: 1; height: 3em; }
+.pm .close { float: right; }
+.pm small { display: block; margin-top: .8em; opacity: .7; }
+
+/* ---------- rotate prompt (touch devices held upright) ---------- */
+#rotate { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 9; background: #1d1530; color: #fff3d6; align-items: center; justify-content: center; flex-direction: column; font-size: 1.6em; font-weight: bold; }
+.rot-icon { width: 5em; height: 7em; border: .35em solid #ffd54a; border-radius: .8em; animation: rot 2.2s ease-in-out infinite; }
+@keyframes rot { 0%, 25% { transform: rotate(0deg); } 60%, 100% { transform: rotate(90deg); } }
+@media (orientation: portrait) and (pointer: coarse) { #rotate { display: flex; } }

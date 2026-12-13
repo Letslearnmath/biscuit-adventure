@@ -1,0 +1,77 @@
+// Boot: wire the engine together, register content, show the title screen.
+import { game } from './game.js';
+import { initStage, stage } from './stage.js';
+import { loadState, saveState } from './save.js';
+import { onFlagChange, flag, setFlag } from './quests.js';
+import { say } from './dialogue.js';
+import { registerLines } from './dialogue.js';
+import { onTalk, unlockSpeech } from './speech.js';
+import { sfx, unlockAudio } from './sfx.js';
+import { registerScenes, gotoScene, refreshScene } from './scenes.js';
+import { registerPuzzles, runPuzzle } from './puzzles.js';
+import { initInventory } from './inventory.js';
+import { initUI } from './ui.js';
+import { applySettings } from './parentMenu.js';
+import { idle } from './idle.js';
+
+// ---- content (add new locations here; the engine needs no changes) ----
+import commonLines from '../data/dialogue/common.js';
+import villageLines from '../data/dialogue/village.js';
+import { title } from '../scenes/title.js';
+import villageScenes from '../scenes/village.js';
+import mailSort from '../puzzles/mailSort.js';
+import houseNumbers from '../puzzles/houseNumbers.js';
+
+registerLines(commonLines);
+registerLines(villageLines);
+registerScenes({ title, ...villageScenes });
+registerPuzzles([mailSort, houseNumbers]);
+
+// ---- game context ----
+game.state = loadState();
+game.flags = game.state.flags;
+game.say = say;
+game.sfx = sfx;
+game.goto = gotoScene;
+game.puzzle = runPuzzle;
+game.flag = flag;
+game.setFlag = setFlag;
+/** Run a scripted sequence; taps on story hotspots are ignored until it ends. */
+game.run = async (fn) => {
+  if (game.busy) return;
+  game.busy = true;
+  try { await fn(); } catch (e) { console.error(e); } finally { game.busy = false; idle.reset(); }
+};
+
+initStage();
+initInventory();
+initUI();
+applySettings();
+onTalk((who, on) => { const p = game.talkers[who]; if (p) p.talk(on); });
+onFlagChange(refreshScene);
+
+// ---- title screen: the first tap unlocks audio and speech (needed on iPad) ----
+let started = false;
+function start(e) {
+  if (started || (e.target.closest && (e.target.closest('#gear') || e.target.closest('#parent')))) return;
+  started = true;
+  unlockAudio();
+  unlockSpeech();
+  sfx('tada');
+  if (game.biscuit === null && game.actors.biscuit) game.actors.biscuit.react('dance');
+  game.run(async () => {
+    await new Promise((r) => setTimeout(r, 500));
+    await gotoScene(game.state.scene || 'square', 'title');
+  });
+}
+stage.root.addEventListener('click', start);
+// Audio contexts can be suspended when the app is backgrounded; any tap wakes them.
+document.addEventListener('pointerup', () => { if (started) unlockAudio(); });
+window.addEventListener('pagehide', () => saveState(game.state));
+
+gotoScene('title');
+
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+window.__game = game; // handy for debugging in the console

@@ -1,0 +1,499 @@
+# DESIGN.md — Biscuit and the Lantern Festival
+
+> Status: **Phase 2 built (Maple Hollow Village), awaiting tablet test.**
+> Phase 1 design approved 2026-12-12, including every item then marked
+>; those are now decisions (section 12).
+> This file is the source of truth for the game. Read it at the start of every
+> session; update it whenever a decision changes.
+
+## 1. Overview
+
+An original point-and-click educational adventure for tablets, for children ages
+5–8 (K–2). The player explores a connected world, helps six friends solve their
+problems, carries items in a wagon inventory, and can tap almost anything for a
+funny surprise. Phonics, reading and math puzzles are woven into each friend's
+problem.
+
+Design pillars:
+
+1. **No reading required.** Every instruction, line and hint is spoken. Text on
+   screen is a bonus for emerging readers, never a gate.
+2. **No failure.** Wrong answers get a kind, silly reaction and a hint. The child
+   can never lose, get stuck, or lose progress.
+3. **Tap anything.** Every scene rewards curiosity with surprises unrelated to
+   progress.
+4. **Fresh every play.** Puzzles are generated from word and number banks.
+5. **Fully original.** All characters, names, art and audio are our own and must
+   not resemble any existing franchise or mascot.
+
+## 2. Characters
+
+| Character | Species / role | Look | Personality and voice notes |
+|---|---|---|---|
+| **Biscuit** (hero) | Ginger kitten, explorer | White-tipped tail, one white sock paw (front left), slightly too-big green explorer hat that slips over one eye | Curious, cheerful, a little clumsy, loves puns. Says "Meow-tastic!" when something goes right |
+| **Rolly** | Little red wagon = the inventory | Red wagon, cream wheels, rope handle. **No face** — it is an object Biscuit talks to, which keeps it distinct from vehicle mascots | Silent; wheels squeak, rattles when an item is added |
+| **Pip** | Pangolin, postmaster | Rounded overlapping scales in warm brown, blue postal cap, satchel | Tidy, flustered, curls into a ball when overwhelmed |
+| **Captain Clementine** | Capybara, lighthouse keeper | Stout, calm, yellow rain hat, striped scarf | Unflappable, slow and warm, nautical sayings |
+| **Ollie** | Otter, balloon pilot | Sleek, goggles pushed up on forehead, patchwork balloon | Fast-talking, excitable, easily distracted |
+| **Rosie** | Red panda, food-truck chef | Ringed tail, chef's hat, apron with a bun on it | Busy, big-hearted, hums while cooking |
+| **Bea** | Bee, honey-stand keeper | Round, fuzzy, tiny gingham kerchief | Brisk, precise, counts everything |
+| **Moe** | Mole, tunnel digger | Velvet grey, hard hat with a dead lamp, tiny round glasses | Grumpy when hungry, gentle once fed |
+| **Fennimore** | Firefly, garden lamplighter | Small, tailcoat-like wing covers, soft glowing tail | Formal, fretful, poetic |
+
+Originality rules: no character copies the silhouette, palette, costume or
+catchphrase of an existing character. Names were chosen to be ordinary words.
+Before each new character is drawn, check the design against these rules.
+
+## 3. Story
+
+Tonight is the Lantern Festival in the Night Garden. Biscuit has the job of
+making sure everyone can come, but every friend has a problem keeping them away.
+Biscuit travels the world helping each one; each solved problem earns an item or
+a route that opens the next area. The game ends with everyone gathered in the
+glowing Night Garden.
+
+## 4. World and quest chain
+
+Each location is one to three screens. Puzzles within
+a location can be done in any order unless noted.
+
+### 4.1 Maple Hollow Village (hub) — Pip
+
+- **Screens:** Village Square (post office front, fountain, Bea's Honey Stand,
+  signpost to the coast) · Post Office interior · Maple Street.
+- **Problem:** A windstorm scattered the mail. Pip can't leave to fetch the
+  Coast Map until the backlog is cleared.
+- **Puzzles:** Mail Sort (phonics, in the post office) and House Numbers (math,
+  on Maple Street). Both must be solved.
+- **Reward:** Coast Map → used on the signpost to open the path to the cliffs.
+- **Bea's Honey Stand:** shows "Back soon!" until Rosie asks for honey (4.4).
+- **Click surprises:** mailbox that sneezes letters, weathervane rooster that
+  spins and crows, window cat that waves, fountain fish that leaps, flowerpot
+  that sings one note. Built extras: hanging lamp, desk bell and rubber stamp
+  (post office); bird on the lamp post and a row of tulips that plays a scale
+  (street).
+- **As built:** Pip talks automatically the first time Biscuit enters the post
+  office. The cubbies start Mail Sort; the parcel cart on Maple Street starts
+  House Numbers. When both are done Pip hands over the map. Both puzzles can
+  be replayed afterwards "just for fun". Until Phase 3, the opened path to
+  the cliffs plays a "next adventure" line.
+
+### 4.2 Seaside Cliffs — Captain Clementine
+
+- **Screens:** Cliff Path and Harbor · Lighthouse Stairs · Lamp Room.
+- **Problem:** The storm loosened the stairs and the lamp went dark, so the
+  festival lantern boats can't find the harbor.
+- **Puzzles:** Stair Steps (math) must be solved to reach the Lamp Room, then
+  Signal Light (phonics).
+- **Rewards:** Spyglass and Lantern.
+- **Route to Sky Islands:** using the Spyglass on the cliff-top
+  lookout spots Ollie's balloon drifting just offshore; Ollie drops a rope
+  ladder, which becomes the exit to the Sky Islands.
+- **Click surprises:** crab that dances sideways, seagull that steals Biscuit's
+  hat and returns it, foghorn that toots, waves that splash the screen, a
+  message in a bottle.
+
+### 4.3 Sky Islands — Ollie
+
+- **Screens:** Balloon Dock (floating island) · Cloud Sea.
+- **Problem:** The balloon is stuck at the wrong height and Ollie can't find
+  the way to Meadow Hills.
+- **Puzzles:** Sandbag Balance (math) first, then Cloud Map (reading).
+- **Reward:** Ollie flies Biscuit to Meadow Hills. From then on, the balloon is
+  fast travel between all visited areas (a balloon icon appears in every
+  exterior scene; tapping it opens a picture map).
+- **Click surprises:** puffy cloud that rains on Biscuit, bird that lands on the
+  balloon, rainbow that plays a scale, sleepy cloud that snores.
+
+### 4.4 Meadow Hills — Rosie (and Bea, back in the village)
+
+- **Screens:** Food Truck Clearing · Hillside (tunnel mouth, blocked by a
+  sleepy, hungry Moe until the muffin is delivered).
+- **Problem:** Rosie is cooking the festival feast, has a lunch rush, and is
+  out of honey for her honey buns.
+- **Puzzles:** Open Sign (math, opens the truck), Recipe Cards (reading), Make
+  Change (math). After these, Rosie asks for honey.
+- **Backtrack:** Fly to the village. Bea's stand is now open. Bee Count
+  (counting) earns the Honey Jar. Give it to Rosie.
+- **Reward:** Carrot Muffin.
+- **Click surprises:** steam that forms shapes, a dancing spatula, cows that
+  moo in harmony, a sneezing dandelion that scatters seeds.
+
+### 4.5 Under the Hills — Moe
+
+- **Screens:** Moe's Burrow · Tunnel Station.
+- **Problem:** The tunnel to the Night Garden collapsed. Moe is too hungry and
+  it is too dark to fix it.
+- **Gates:** Give Moe the Carrot Muffin (he wakes up and lets Biscuit in). Hang
+  the Lantern on the hook (the scene goes from near-black to lit; until then
+  only eyes and silhouettes are visible).
+- **Puzzles:** Track Builder (math) and Station Signs (phonics).
+- **Reward:** Tunnel opens to the Night Garden.
+- **Click surprises:** worm that waves hello, stalactite that plinks a tune,
+  glowing mushrooms, Moe's snoring grandpa.
+
+### 4.6 The Night Garden (finale) — Fennimore
+
+- **Screens:** Garden Gate · Pond and Festival Lawn.
+- **Problem:** The garden is too dark and Fennimore can't light it alone.
+- **Puzzle:** Glow Flowers — mixed review. Each flower lights when its
+  mini-puzzle is solved.
+- **Finale:** Pip, Clementine, Ollie, Rosie, Bea and Moe arrive, the lantern
+  boats float in, short celebration animation.
+- **Post-game:** Festival Scrapbook on the title screen replays any puzzle.
+
+## 5. Quest and item dependency chart
+
+```mermaid
+flowchart TD
+    START([Start: Village Square]) --> MS[Mail Sort]
+    START --> HN[House Numbers]
+    START -.->|first visit| BEA0[Bea's stand: 'Back soon!']
+    MS --> PIP{Both solved}
+    HN --> PIP
+    PIP -->|item: Coast Map| SIGN[Use map on signpost]
+    SIGN --> CLIFFS([Seaside Cliffs])
+    CLIFFS --> SS[Stair Steps]
+    SS --> SL[Signal Light]
+    SL -->|item: Spyglass| LOOK[Use spyglass at lookout]
+    SL -->|item: Lantern| HOOK
+    LOOK --> SKY([Sky Islands])
+    SKY --> SB[Sandbag Balance]
+    SB --> CM[Cloud Map]
+    CM -->|route: balloon fast travel| MEADOW([Meadow Hills])
+    MEADOW --> OS[Open Sign]
+    OS --> RC[Recipe Cards]
+    OS --> MC[Make Change]
+    RC --> HONEYQ{Rosie needs honey}
+    MC --> HONEYQ
+    HONEYQ -->|fly to village| BEA1[Bea's stand open: Bee Count]
+    BEA1 -->|item: Honey Jar| ROSIE[Give honey to Rosie]
+    ROSIE -->|item: Carrot Muffin| MOE[Give muffin to Moe]
+    MOE --> UNDER([Under the Hills])
+    UNDER --> HOOK[Hang Lantern on hook]
+    HOOK --> TB[Track Builder]
+    HOOK --> ST[Station Signs]
+    TB --> TUN{Both solved}
+    ST --> TUN
+    TUN -->|route: tunnel| GARDEN([Night Garden])
+    GARDEN --> GF[Glow Flowers]
+    GF --> FIN([Festival finale])
+    FIN --> SCRAP([Festival Scrapbook unlocked])
+```
+
+### Item flow
+
+| Item | Earned from | Used on | Effect | Leaves wagon? |
+|---|---|---|---|---|
+| Coast Map | Pip, after Mail Sort + House Numbers | Signpost, Village Square | Opens path to Seaside Cliffs | Yes (pinned to signpost) |
+| Spyglass | Clementine, after Signal Light | Lookout, Cliff Path | Spots balloon, opens Sky Islands | No (kept; fun to use anywhere) |
+| Lantern | Clementine, after Signal Light | Hook, Moe's Burrow | Lights the tunnels | Yes |
+| Honey Jar | Bea, after Bee Count | Rosie | Rosie bakes honey buns | Yes |
+| Carrot Muffin | Rosie, after honey | Moe | Moe wakes, burrow opens | Yes |
+
+Rules: the wagon never holds more than 3 items at once, so it needs no
+scrolling. Dragging an item onto the wrong target gets a spoken, friendly
+"not here" line and the item hops back. No item can be lost or used up wrongly,
+so the game can never become unwinnable.
+
+### Quest flags
+
+`mailSortDone`, `houseNumbersDone`, `hasCoastMap`, `cliffsOpen`,
+`stairStepsDone`, `signalLightDone`, `skyOpen`, `sandbagDone`, `cloudMapDone`,
+`balloonTravel`, `openSignDone`, `recipeDone`, `changeDone`, `honeyRequested`,
+`beeCountDone`, `honeyGiven`, `muffinGiven`, `lanternHung`, `trackDone`,
+`signsDone`, `gardenOpen`, `glowDone`, `gameComplete`, plus `visited.<scene>`
+and `seen.<dialogueId>` for first-time lines.
+
+## 6. Learning design
+
+### 6.1 Tiers and adaptation
+
+- **Tier** = grade, set in the parent menu: 1 = Kindergarten, 2 = 1st grade,
+  3 = 2nd grade. The tier never changes automatically.
+- **Step** = fine difficulty inside a tier, 1 to 3. Each location has a starting
+  step (later locations start higher). Three correct in a row raises the step
+  by one; two misses on consecutive items lowers it by one. Step changes only
+  select harder or easier bank items (bigger numbers, less common letters,
+  more distractors); they never change the skill.
+- **Rounds:** each puzzle is 5 rounds, about 2–3 minutes. Progress shows as a
+  column of stars; a back button leaves the puzzle at any time with no penalty. Bee Count
+  is 3 rounds. Glow Flowers is 6 flowers.
+- **Misses:** miss 1 → silly kind reaction + spoken hint (`hint(1)`). Miss 2 →
+  stronger scaffold (`hint(2)`: highlight the right sound, show counting dots,
+  model the first step). Miss 3 → wrong choices fade out so only the right one
+  remains; the child still makes the final tap. A round always ends in success.
+- **Correct:** sparkles, happy sound, Biscuit's celebration ("Meow-tastic!" on
+  puzzle completion, shorter cheers per round).
+
+### 6.2 Skill map
+
+Standards are Common Core codes, for parent and teacher reference.
+
+| Location | Puzzle | Domain | Tier 1 (K) | Tier 2 (1st) | Tier 3 (2nd) | Standards |
+|---|---|---|---|---|---|---|
+| Village | Mail Sort | Phonics | Picture → cubby with its beginning letter; sound spoken | Read CVC name (Dog, Hen, Pig) → animal's cubby | Names with digraphs and blends (Shell, Chip, Frog, Slug) | RF.K.2d, RF.K.3a · RF.1.3b · RF.1.3a |
+| Village | House Numbers | Math | Count stamp dots 1–10, find the house | Numbers to 20, "just before / after" | Order numbers to 100, find missing house numbers | K.CC.4–5 · K.CC.2, 1.NBT.1 · 2.NBT.4 |
+| Village | Bee Count | Math | Count bees into the hive, 1–10 | Count on from a given number, to 20 | Count groups of 2, 5, 10 bees | K.CC.5 · K.CC.2 · 2.NBT.2 |
+| Cliffs | Stair Steps | Math | Order planks 1–10 | Fill missing numbers to 20 | Skip count by 2s, 5s, 10s | K.CC.2 · K.CC.3 · 2.NBT.2, 2.OA.3 |
+| Cliffs | Signal Light | Phonics | Rhyming ("rhymes with boat?") | Blend CVC sounds (/s/ /u/ /n/ → sun) | Blend with digraphs and blends (/sh/ /i/ /p/ → ship) | RF.K.2a · RF.1.2b · RF.1.2b, RF.1.3a |
+| Sky | Sandbag Balance | Math | Add/subtract within 10, pictured bags | Add/subtract within 20 | Ten-bags and one-bags for two-digit heights | K.OA.2 · 1.OA.6 · 1.NBT.2, 2.NBT.5 |
+| Sky | Cloud Map | Reading | Sight words (up, down, go, red, big) | Short sentences ("Go up to the red cloud.") | Two-step directions | RF.K.3c · RF.1.4 · RF.2.4 |
+| Meadow | Recipe Cards | Reading | Sight words + pictures ("2 red apples") | Short sentences ("Add one egg and three nuts.") | Sentences with digraphs and blends ("Chop the fresh cherries.") | RF.K.3c · RF.1.4 · RF.2.3, RF.2.4 |
+| Meadow | Make Change | Math | Count pennies to 10 | Pennies, nickels, dimes | Quarters; change under $1 | K.CC.5 · 2.MD.8 · 2.MD.8 |
+| Meadow | Open Sign | Math | Time to the hour | Time to the half hour | Time to the half hour (mixed with hours, no number scaffold) | 1.MD.3 |
+| Under | Track Builder | Math | Build numbers to 20; longer/shorter | Tens and ones to 50 | To 100; compare more/less | K.NBT.1, K.MD.2 · 1.NBT.2 · 1.NBT.3, 2.NBT.4 |
+| Under | Station Signs | Phonics | Missing short vowel (c_t, p_g) | Missing digraph (__ip, __in) | Silent-e words (cake, bike, rope) | RF.K.3b · RF.1.3a · RF.1.3c |
+| Garden | Glow Flowers | Review | Rhyming, counting, sight-word sentence, adding petals at the tier's level | same, Tier 2 content | same, Tier 3 content | Review of all above |
+
+Coverage by domain: phonological awareness (rhyming, blending), phonics
+(letter sounds, CVC, digraphs, blends, silent e), reading (sight words,
+sentences, multi-step directions), counting and number order, skip counting,
+addition and subtraction, place value, comparing, money, time.
+
+### 6.3 Puzzle interaction notes
+
+- **Mail Sort:** drag envelope to one of 3 cubbies (4 at step 3). Tapping an
+  envelope or cubby speaks it. Tier 1 cubbies show a letter and say its sound.
+- **House Numbers:** a scrolling-free street of 5–6 houses; drag parcel to door.
+- **Bee Count:** tap each bee to send it into the hive (count spoken aloud),
+  then tap the numeral that matches.
+- **Stair Steps:** drag numbered planks into gaps on the spiral; correct planks
+  snap and play a rising note.
+- **Signal Light:** the lamp flashes once per sound; tap one of 3 pictures.
+  Tapping the lamp repeats the sounds.
+- **Sandbag Balance:** a vertical altitude meter with a target marker; tap
+  "add bag" / "drop bag" (or drag bags), balloon rises and sinks live, then tap
+  the bell to confirm.
+- **Cloud Map:** an instruction card is spoken and shown; tap the destination
+  (Tier 3: two taps in order).
+- **Recipe Cards:** order card is spoken and shown; drag ingredients to the pot.
+  The pot counts aloud as items drop in.
+- **Make Change:** drag coins to the customer's paw; running total shown as
+  dots (Tier 1) or cents (Tiers 2–3). Tier 3 change is modelled as counting up.
+- **Open Sign:** drag the clock hands (snap to hour / half hour).
+- **Track Builder:** drag tens rods and ones cubes onto a track to match the
+  target number; compare rounds ask "which tunnel is longer?"
+- **Station Signs:** drag a letter tile (or digraph tile) into the gap; the
+  sign reads itself aloud as built. Tier 3: the sign shows a picture and
+  `c_ke`-style frame plus a "magic e" variant (cap → cape).
+- **Glow Flowers:** each flower opens a single-round version of an earlier
+  puzzle type inside a petal-shaped panel.
+
+### 6.4 Content banks (`/data`)
+
+- Every word has: text, a matching SVG picture, phoneme list, and tags (cvc,
+  digraph, blend, silent-e, sight, rhyme family).
+- **Rules for words:** concrete, picturable, kid-appropriate, unambiguous
+  picture (no "rug/mat/carpet" confusion). Tier 1 beginning-sound words start
+  with a single clear consonant or short vowel — never a digraph or blend
+  (no "ship" for S), and no X or Q. Distractors never share the target feature
+  (a rhyming distractor never rhymes; a beginning-sound distractor never starts
+  with a similar sound such as B/P or M/N at step 1).
+- Starter banks (to be expanded in each phase):
+  - CVC: cat, dog, hen, pig, fox, bug, bat, sun, hat, cup, bed, net, pan, jam,
+    log, mop, pot, web, van, bus, rat, ten, pin, map.
+  - Digraphs: ship, shell, shop, fish, dish, chip, chin, chick, bench, thumb,
+    bath, moth, whale, wheel.
+  - Blends: frog, slug, crab, drum, flag, snail, star, swim, plum, nest, tent,
+    lamp, clam, sled.
+  - Silent e: cake, bike, rope, kite, cone, cape, gate, nose, cube, rake, bone,
+    five.
+  - Rhyme families: boat/goat/coat, cat/hat/bat, bug/rug/mug, hen/ten/pen,
+    star/car/jar, bee/tree/key, cake/rake/snake, dog/log/frog.
+  - Sight words: up, down, go, to, the, red, big, blue, one, two, three, and,
+    add, in, by, past, then, little, green, yellow.
+- Number banks are generated by rule (ranges per tier and step), not listed.
+
+## 7. Presentation
+
+### 7.1 Art rules
+
+- Everything is SVG, drawn in code. Storybook look: rounded shapes, no sharp
+  corners, soft dark-brown outlines (never pure black) of consistent weight,
+  flat fills with one lighter highlight and one darker shade per shape.
+- Palette: warm and saturated by day; each location has a signature color
+  (Village maple orange, Cliffs sea teal, Sky soft blue-pink, Meadow spring
+  green, Under earthy plum, Garden indigo with warm lantern gold). Time of day
+  moves from afternoon in the village to night in the garden.
+- Stage is 1024×768 logical units (4:3), scaled to fit, letterboxed with a
+  dark patterned border. Wagon bar occupies the bottom 112 units.
+- Tap targets ≥ 64 px at the smallest supported screen (768 px wide); drop
+  zones are at least 1.5× the visual size of their target and snap.
+
+### 7.2 Character puppets
+
+Each character is one SVG group with named parts: `body`, `head`, `eyes`
+(open/closed), `ears`, `tail`, `mouth` (closed/open/smile), `arms` where
+needed, plus accessories. Shared animation behaviors:
+
+| State | Motion |
+|---|---|
+| Idle | Breathing 2% scale on body (3–4 s loop); blink at random 2–6 s; occasional ear twitch and tail swish |
+| Talking | Mouth alternates open/closed while speech plays (driven by speech events or a ~160 ms timer) |
+| Tapped | Squash-and-stretch bounce + a boing |
+| Success | Happy dance (hop, spin, arms up) |
+| Miss | Puzzled head tilt, never sad or scolding |
+| Biscuit walking | Hop-walk to the tapped hotspot or scene edge; a small Rolly follows in the scene with a slight lag (the big Rolly at the bottom of the screen is the inventory) |
+
+Animation uses CSS keyframes (idle loops, reactions, ambient motion) and the
+Web Animations API (one-off surprises) on `transform` and `opacity` only.
+Rule for artists: an element that is animated must not also carry a
+`transform` attribute — position it with absolute coordinates or wrap it in
+an outer `<g>`.
+
+### 7.3 Scenes
+
+- Ambient motion in every scene (drifting clouds, waves, swaying grass, bobbing
+  boats, twinkling lights), at most ~8 animated elements at once.
+- Scene change: Biscuit hops to the edge → circle wipe closes on Biscuit →
+  opens on the new scene.
+- Idle nudge: after 15 s without input, the next relevant hotspot glows gently
+  (and Biscuit looks toward it). After 30 s, Biscuit says a spoken nudge.
+- Click surprises are listed per location in section 4; each is a short
+  self-contained animation + sound and can be replayed endlessly.
+
+### 7.4 Audio and speech
+
+- **Sound effects:** synthesized with Web Audio (boing, chime, pop, whoosh,
+  sparkle, note scales). No audio files required for effects.
+- **Dialogue:** every line has a unique ID, `speaker_context_nn`
+  (e.g. `pip_intro_01`, `biscuit_cheer_03`, `hint_mailsort_t1_01`).
+  If `audio/<id>.mp3` exists, it plays; otherwise the Web Speech API speaks the
+  text. Existence is probed once per ID and cached, so adding a recording is
+  just dropping a file in `/audio/`.
+- **Generated lines** (e.g. "Which picture rhymes with *boat*?") are built from
+  a carrier phrase ID plus word clip IDs (`word_boat`), played in sequence, so
+  recordings can cover generated content too.
+- **Phoneme sounds:** text-to-speech cannot reliably say isolated sounds such
+  as /s/ or /sh/. Sounds have IDs `ph_s`, `ph_sh`, … (about 40). See section 12,
+  decision 1.
+- **Voices:** best available local English voice, rate ~0.9; each character
+  gets a pitch offset so they sound different.
+- **Captions:** shown in a speech bubble strip with the current word
+  highlighted. Uses speech boundary events where the device provides them and
+  falls back to timing estimated from word length (also used for recordings).
+  Captions can be turned off in the parent menu.
+- **Replay button:** large, always visible, repeats the last instruction.
+
+## 8. Platform
+
+- Static site for GitHub Pages, **no build step**: plain HTML, CSS and ES
+  modules; every path relative.
+- **PWA:** `manifest.json` (fullscreen, landscape, icons) and `sw.js`
+  (pre-caches the app shell and all modules; caches `/audio/` files as they are
+  first fetched; versioned cache so updates roll out cleanly). Fully playable
+  offline after first load.
+- **Tablet behavior:** pointer events only, nothing on hover; double-tap zoom,
+  pinch zoom, long-press menus, text selection and pull-to-refresh disabled.
+  iPads ignore the manifest's orientation lock, so portrait shows a friendly
+  "turn your tablet" picture.
+- **Title screen:** "Tap to Play!" — the tap unlocks audio and speech on iOS
+  before anything plays. Also holds Continue / New Game and, after completion,
+  the Festival Scrapbook.
+- **Saving:** auto-save to `localStorage` on every flag change and scene change:
+  `{version, tier, scene, flags, inventory, steps, settings}`. Wrapped in
+  try/catch; if storage is unavailable the game still runs for the session.
+- **Parent/teacher menu:** press and hold a corner icon for 3 s (a ring fills
+  while holding). Grade tier, captions on/off, volume, reset progress (with
+  confirm), jump to any area (sets the flags and items that area needs).
+- **Performance targets:** 30+ fps on an older iPad (2017-era) and budget
+  Android tablets; total download under ~1.5 MB without recorded audio; scenes
+  not on screen are removed from the DOM; animations pause when the tab is
+  hidden.
+
+## 9. Architecture
+
+```
+index.html  manifest.json  sw.js  .nojekyll
+/css         style.css (layout, shared keyframes)
+/engine      main.js (boot + content registration)  game.js (shared context)
+             stage.js  svg.js  scenes.js  hotspots.js  dialogue.js  speech.js
+             sfx.js  inventory.js  quests.js  save.js  puzzles.js  puppet.js
+             transitions.js  drag.js  idle.js  ui.js  parentMenu.js
+/scenes      title.js  village.js  parts.js (shared scenery)  + one per location
+/puzzles     mailSort.js  houseNumbers.js  + one per puzzle template
+/characters  biscuit.js (Biscuit + Rolly)  pip.js  + one per character
+/data        words.js  pictures.js  items.js  areas.js  dialogue/<location>.js
+/audio       optional recordings, named <dialogueId>.mp3
+/icons       PWA icons
+DESIGN.md  README.md
+```
+
+- **Engine modules:** scene manager, hotspot system, dialogue system, inventory
+  (drag items onto targets), quest flags, save/load, puzzle framework, puppet
+  animator. The engine contains no location-specific code.
+- **Scene data:** each scene declares its background layers, ambient
+  animations, characters and positions, exits, and hotspots. A hotspot has an
+  id, a shape, an optional `when` condition on quest flags, and an action
+  (`say`, `surprise`, `startPuzzle`, `goto`, `give`, `setFlag`) plus optional
+  `accepts` for dragged items.
+- **Puzzle interface:** every puzzle module exports
+  `generate(tier, step)` → a round, `check(answer)` → correct or not, and
+  `hint(level)` → spoken segments plus an optional follow-up sequence; plus
+  `background()`, `prompt(roundIndex)` and `mount(layer, api)`, which draws
+  the round and returns `{ wrong, scaffold(level), celebrate, nudge }`. The framework owns rounds, miss counting, step adaptation,
+  celebration and the Scrapbook entry.
+- **Adding a location** = new scene module + its puzzle modules + dialogue
+  data, registered in `engine/main.js`, listed in `SHELL` in `sw.js`, and
+  marked `ready` in `data/areas.js`. No engine changes.
+- **Service worker:** pre-caches every file in `SHELL`, serves cache-first and
+  refreshes in the background. Bump `VERSION` in `sw.js` on every release.
+
+## 10. Build plan
+
+| Phase | Deliverable | Stop for |
+|---|---|---|
+| 1 | This document | Your approval |
+| 2 | Engine, title screen, Biscuit and Rolly, Maple Hollow Village with Pip, Mail Sort, House Numbers; animated, installable, deployable; README.md | Tablet test |
+| 3a–3e | Seaside Cliffs → Sky Islands → Meadow Hills (+ Bea and Bee Count) → Under the Hills → Night Garden puzzle, one per step | Test after each |
+| 4 | Finale animation, Festival Scrapbook, parent menu polish, extra click surprises, performance pass for older tablets | Final review |
+
+README.md (written in Phase 2) will cover: run locally, deploy to GitHub Pages,
+add recorded audio, install on a tablet.
+
+## 11. Testing checklist (used at every stop)
+
+- Plays start to current end with sound only, no reading.
+- Every puzzle at all three tiers; wrong answers three times in a row.
+- Works after adding to home screen, in airplane mode.
+- Save survives closing and reopening.
+- No zoom, selection or context menus from any gesture.
+- Every listed click surprise fires.
+
+## 12. Decisions and risks
+
+Approved 2026-12-12:
+
+1. **Phoneme sounds (highest risk).** Isolated sounds use a tuned table of
+   text-to-speech stand-ins (`PHONEMES` in `data/words.js`). The ~30 `ph_*`
+   clips are the first things worth recording; phonics hints are limited
+   until then. Signal Light (Phase 3) depends on this most.
+2. **Title:** "Biscuit and the Lantern Festival".
+3. **Screen split:** 13 screens as listed in section 4.
+4. **Cliffs → Sky route:** rope ladder from Ollie's balloon after using the
+   Spyglass.
+5. **Bee Count tiers:** as in the skill map.
+6. **Open Sign:** half hours for Tiers 2 and 3; Tier 3 uses an unnumbered clock.
+7. **Rounds per puzzle:** 5 (Bee Count 3, Glow Flowers 6).
+8. **Recorded-audio detection:** the game fetches `audio/<id>.mp3` the first
+   time a line is needed and remembers the result; missing files log a
+   harmless "not found".
+9. **Caption highlighting:** exact where the device reports word timing,
+   estimated otherwise and for recordings. If speech is unavailable the
+   captions still play on a timer so the game never stalls.
+10. **Rolly has no face.**
+
+Open risks to check on real tablets:
+
+- Voice quality and word-timing events differ by device and installed voices.
+- iPads ignore the orientation lock; a "turn your tablet" screen covers portrait.
+- Performance on older tablets gets a dedicated pass in Phase 4.
+
+## 13. Change log
+
+- 2026-12-12 — Phase 1 draft written from the brief.
+- 2026-12-12 — Phase 1 approved as proposed. Phase 2 built: engine, title screen,
+  Biscuit and Rolly, Maple Hollow Village (3 screens), Pip, Mail Sort, House
+  Numbers, PWA shell, parent menu. Tested in desktop Chrome with mouse and
+  emulated touch, all three tiers, offline reload; not yet on a physical tablet.

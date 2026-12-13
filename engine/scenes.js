@@ -1,0 +1,97 @@
+// Scene manager. A scene is data:
+//   { art(game) -> SVG markup, ui:'scene'|'title', ground, scale,
+//     entries:{ default:[x,dir], <fromSceneId>:[x,dir] },   // where Biscuit appears
+//     actors:[{ def, x, y, scale, slot }], hotspots:[...],
+//     update(root, game)   // sync art with quest flags
+//     next(game)           // id of the hotspot to hint at when idle
+//     onEnter(game, from)  // optional scripted arrival }
+// Art may contain <g id="slot-biscuit"> / other slots to control layering.
+import { game } from './game.js';
+import { stage } from './stage.js';
+import { el, S, clamp } from './svg.js';
+import { createPuppet } from './puppet.js';
+import { mountHotspots, unmountHotspots, refreshHotspots, showGlow } from './hotspots.js';
+import { wipe } from './transitions.js';
+import { uiMode } from './ui.js';
+import { idle } from './idle.js';
+import { saveState } from './save.js';
+import { stopSpeech } from './speech.js';
+import { sfx } from './sfx.js';
+import { BISCUIT, ROLLY } from '../characters/biscuit.js';
+
+const defs = {};
+let cur = null, puppets = [];
+
+export function registerScenes(map) { Object.assign(defs, map); }
+export const currentScene = () => (cur ? cur.id : null);
+
+export function refreshScene() {
+  if (!cur) return;
+  if (cur.def.update) cur.def.update(game.root, game);
+  refreshHotspots();
+}
+
+function teardown() {
+  puppets.forEach((p) => p.destroy());
+  puppets = [];
+  unmountHotspots();
+  stage.scene.textContent = '';
+  game.biscuit = null; game.actors = {}; game.talkers = {}; game.root = null;
+}
+
+export async function gotoScene(id, from = cur ? cur.id : null) {
+  const def = defs[id];
+  if (!def) { console.warn('Unknown scene', id); return; }
+  stopSpeech();
+  if (cur) {
+    const b = game.biscuit;
+    await wipe(false, b ? clamp(b.x, 60, 964) : 512, b ? b.y - 70 : 384);
+    teardown();
+  } else await wipe(false, 512, 384, 0);
+
+  cur = { id, def };
+  const root = game.root = S(def.art(game), { id: `scene-${id}` }, stage.scene);
+
+  for (const a of def.actors || []) {
+    const slot = (a.slot && root.querySelector(a.slot)) || root;
+    const p = createPuppet(a.def, slot).setPos(a.x, a.y, a.scale || 1).face(a.dir || 1);
+    game.actors[a.def.id] = game.talkers[a.def.id] = p;
+    puppets.push(p);
+  }
+
+  let bx = 512, by = 384;
+  if (def.entries) {
+    const [x, dir] = def.entries[from] || def.entries.default;
+    const slot = root.querySelector('#slot-biscuit') || el('g', {}, root);
+    const s = def.scale || 0.8;
+    const rolly = S(ROLLY, {}, slot);
+    const b = createPuppet(BISCUIT, slot).setPos(x, def.ground, s).face(dir);
+    let rx = x - dir * 86 * s;
+    const placeRolly = (d) => rolly.setAttribute('transform', `translate(${rx.toFixed(1)},${def.ground}) scale(${s * d},${s})`);
+    placeRolly(dir);
+    b.follow = (px, d) => { rx += (px - d * 86 * s - rx) * 0.18; placeRolly(d); };
+    b.node.addEventListener('pointerdown', () => { sfx('boing'); b.react('bounce'); });
+    game.biscuit = game.talkers.biscuit = b;
+    puppets.push(b);
+    bx = x; by = def.ground - 70;
+  }
+
+  if (def.update) def.update(root, game);
+  mountHotspots(def, root);
+  uiMode(def.ui || 'scene');
+  if (def.ui !== 'title') { game.state.scene = id; saveState(game.state); }
+  armIdle();
+  await wipe(true, bx, by);
+  if (def.onEnter) await def.onEnter(game, from);
+}
+
+/** Idle hints for exploring: glow the next useful hotspot, then a spoken nudge. */
+export function armIdle() {
+  idle.set(
+    () => { if (!game.busy && cur && cur.def.next) { const h = cur.def.next(game); if (h) showGlow(h); } },
+    () => { if (!game.busy && cur && cur.def.ui !== 'title') game.run(() => game.say('biscuit_nudge_01')); },
+  );
+}
+
+/** Hide/show the scene while a puzzle covers the stage. */
+export function setSceneVisible(on) { stage.scene.style.display = on ? '' : 'none'; }

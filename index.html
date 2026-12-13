@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Biscuit and the Lantern Festival</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1d1530">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Biscuit">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <svg id="svg" viewBox="0 0 1024 768" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#7cc8f2"/><stop offset="1" stop-color="#e6f6ff"/>
+      </linearGradient>
+      <linearGradient id="skyEve" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2b2260"/><stop offset=".55" stop-color="#8a4f9e"/><stop offset="1" stop-color="#f6a56b"/>
+      </linearGradient>
+      <radialGradient id="glowGold" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#fff3b0" stop-opacity=".95"/><stop offset="1" stop-color="#ffcf4a" stop-opacity="0"/>
+      </radialGradient>
+      <pattern id="scales" width="22" height="18" patternUnits="userSpaceOnUse">
+        <rect width="22" height="18" fill="#b9793f"/>
+        <path d="M0 0q11 16 22 0M-11 9q11 16 22 0M11 9q11 16 22 0" fill="none" stroke="#8a5528" stroke-width="2.5"/>
+      </pattern>
+      <pattern id="planks" width="120" height="46" patternUnits="userSpaceOnUse">
+        <rect width="120" height="46" fill="#c98f5a"/>
+        <path d="M0 45.5h120M40 0v46" stroke="#a8713f" stroke-width="2.5"/>
+      </pattern>
+      <pattern id="cobble" width="60" height="36" patternUnits="userSpaceOnUse">
+        <rect width="60" height="36" fill="#f1dfb8"/>
+        <ellipse cx="15" cy="9" rx="11" ry="5" fill="#e8d2a2"/><ellipse cx="45" cy="27" rx="11" ry="5" fill="#e8d2a2"/>
+      </pattern>
+    </defs>
+    <g id="L-scene"></g>
+    <g id="L-puzzle"></g>
+    <g id="L-ui"></g>
+    <g id="L-fx"></g>
+    <circle id="wipe" cx="512" cy="384" r="2900" fill="none" stroke="#1d1530" stroke-width="3000" pointer-events="none"/>
+  </svg>
+  <div id="captions" aria-live="polite"></div>
+  <div id="parent" hidden></div>
+</div>
+<div id="rotate"><div class="rot-icon"></div><p>Turn your tablet sideways</p></div>
+<script type="module" src="engine/main.js"></script>
+</body>
+</html>
