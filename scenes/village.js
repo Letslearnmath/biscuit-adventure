@@ -141,7 +141,7 @@ const squareArt = () => `
   <path d="M306 600h48l-7 38h-34z" fill="#d9774a" ${st}/><rect x="300" y="592" width="60" height="14" rx="5" fill="#e88a5a" ${st}/>
 
   <g id="slot-biscuit"></g>
-  ${tuft(140, 690, 0.3)}${tuft(820, 742, 1.1)}${tuft(880, 640, 2)}${tuft(40, 740, 1.6)}`;
+  ${tuft(140, 690, 0.3)}${tuft(820, 742, 1.1)}${tuft(40, 740, 1.6)}`;
 
 async function vaneSurprise(game, root) {
   const v = root.querySelector('#vane');

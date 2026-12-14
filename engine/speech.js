@@ -2,7 +2,7 @@
 // otherwise the Web Speech API. Also drives the word-highlighted captions.
 import { stage } from './stage.js';
 import { wait } from './svg.js';
-import { phoneme, canSynthPhoneme } from './sfx.js';
+import { phoneme, canSynthPhoneme, audioCtx } from './sfx.js';
 
 export const speechSettings = { captions: true, volume: 0.8 };
 const hooks = { talk() {} };            // (who, on) -> start/stop a puppet's mouth
@@ -46,13 +46,57 @@ export function unlockSpeech() {
 const found = new Map();
 const fetchClip = (url) => fetch(url)
   .then((r) => (r.ok && !/text\/html/.test(r.headers.get('content-type') || '') ? r.blob() : null))
-  .then((b) => (b && b.size > 200 ? URL.createObjectURL(b) : null))
+  .then((b) => (b && b.size > 200 ? { url: URL.createObjectURL(b), blob: b } : null))
   .catch(() => null);
 function probe(id, who) {
   const own = who && who !== 'biscuit' && /^(word|num|ph)_/.test(id);
   const key = own ? `${who}/${id}` : id;
   if (!found.has(key)) found.set(key, own ? fetchClip(`audio/${who}/${id}.mp3`).then((u) => u || probe(id)) : fetchClip(`audio/${id}.mp3`));
   return found.get(key);
+}
+
+// ---- recorded audio: skip the silence at each end ----
+// Voice generators leave a little silence before and after every clip. In a line stitched from
+// several clips ("The" + "fig" + "costs" + "48" + "cents!") those silences add up to long gaps.
+// Each clip is decoded once, the quiet lead-in and tail are measured, and only the part with
+// sound in it is played. Nothing is cut out of the middle and the files are not changed.
+const TRIM = { lead: 0.02, tail: 0.07, floor: 0.012, rel: 0.05, gap: 45, pause: 190 };  // seconds, levels, ms
+const BUF_KEEP = 40;                    // decoded clips kept in memory (older ones are decoded again when needed)
+const bufOrder = [];
+function measure(buf) {
+  const sr = buf.sampleRate, win = Math.max(1, Math.round(sr * 0.01)), n = Math.floor(buf.length / win);
+  if (n < 3) return [0, buf.duration];
+  const level = new Float32Array(n);
+  for (let c = 0; c < buf.numberOfChannels; c++) {
+    const d = buf.getChannelData(c);
+    for (let w = 0; w < n; w++) { let s = 0; for (let i = w * win, e = i + win; i < e; i++) s += d[i] * d[i]; level[w] = Math.max(level[w], Math.sqrt(s / win)); }
+  }
+  let peak = 0; for (let w = 0; w < n; w++) peak = Math.max(peak, level[w]);
+  const th = Math.max(TRIM.floor, peak * TRIM.rel);
+  let a = 0, b = n - 1;
+  while (a < n && level[a] < th) a++;
+  while (b > a && level[b] < th) b--;
+  if (a >= n) return [0, buf.duration];           // silent clip: leave it alone
+  return [Math.max(0, a * win / sr - TRIM.lead), Math.min(buf.duration, (b + 1) * win / sr + TRIM.tail)];
+}
+function decode(ac, bytes) {
+  return new Promise((res, rej) => { const p = ac.decodeAudioData(bytes, res, rej); if (p && p.catch) p.catch(rej); });
+}
+/** Decoded audio for a clip (or null: then the plain audio element plays the whole file). */
+function ready(clip) {
+  const ac = audioCtx();
+  if (!clip || !ac || ac.state !== 'running' || clip.bad) return Promise.resolve(null);
+  if (clip.buf) return Promise.resolve(clip.buf);
+  if (!clip.loading) {
+    clip.loading = clip.blob.arrayBuffer().then((bytes) => decode(ac, bytes)).then((buf) => {
+      if (!clip.trim) clip.trim = measure(buf);
+      clip.buf = buf; clip.loading = null;
+      bufOrder.push(clip);
+      while (bufOrder.length > BUF_KEEP) bufOrder.shift().buf = null;
+      return buf;
+    }).catch(() => { clip.bad = true; clip.loading = null; return null; });
+  }
+  return clip.loading;
 }
 
 // ---- captions ----
@@ -138,7 +182,23 @@ function tts(who, text, toks, from, to) {
 }
 
 // ---- output: recorded clip ----
-function playClip(url, toks, from, to) {
+function playClip(clip, toks, from, to) {
+  const ac = audioCtx(), url = clip.url;
+  if (clip.buf && ac && ac.state === 'running') {
+    return new Promise((res) => {
+      const [t0, t1] = clip.trim, dur = Math.max(0.03, t1 - t0);
+      const src = ac.createBufferSource(), g = ac.createGain();
+      src.buffer = clip.buf; g.gain.value = speechSettings.volume;
+      src.connect(g); g.connect(ac.destination);
+      let done = false;
+      const unsched = schedule(toks, from, to, dur * 1000);
+      const finish = (ok) => { if (done) return; done = true; clearTimeout(dog); unsched(); src.onended = null; cancelCurrent = null; res(ok); };
+      const dog = setTimeout(() => finish(true), dur * 1000 + 400);   // in case "ended" never fires
+      cancelCurrent = () => { try { src.stop(); } catch (e) { /* not started */ } finish(false); };
+      src.onended = () => finish(true);
+      try { src.start(0, t0, dur); } catch (e) { finish(true); }
+    });
+  }
   return new Promise((res) => {
     let done = false, unsched = null;
     const finish = (ok) => { if (done) return; done = true; if (unsched) unsched(); audioEl.onended = audioEl.onerror = null; cancelCurrent = null; res(ok); };
@@ -189,6 +249,7 @@ export async function speak(who, segs, opts = {}) {
   const toks = buildTokens(segs);
   renderCaption(toks);
   const urls = await Promise.all(segs.map((s) => (s.id ? Promise.race([probe(s.id, who), wait(450).then(() => null)]) : null)));
+  await Promise.race([Promise.all(urls.map(ready)), wait(1500)]);   // decode this line's clips up front so they play back to back
   if (wasSpeaking) { wasSpeaking = false; await wait(70); }  // let cancel() settle before speaking again
   if (my !== token) return false;
   curWho = who; hooks.talk(who, true);
@@ -199,7 +260,12 @@ export async function speak(who, segs, opts = {}) {
   const tokRange = (i) => { const from = toks.findIndex((t) => t.seg === i); let to = from; while (to < toks.length && toks[to].seg === i) to++; return [from, to]; };
   for (let i = 0; i < segs.length && ok && my === token;) {
     const [from, to] = tokRange(i);
-    if (mode[i] === 'clip') { ok = await playClip(urls[i], toks, from, to); i++; }
+    if (mode[i] === 'clip') {
+      ok = await playClip(urls[i], toks, from, to);
+      // a short breath between clips; a longer one after a comma or the end of a sentence
+      if (ok && i + 1 < segs.length && urls[i].buf) await wait(/[.,!?]$/.test(String(segs[i].text).trim()) ? TRIM.pause : TRIM.gap);
+      i++;
+    }
     else if (mode[i] === 'synth') { ok = await playSynth(segs[i].synth, toks, from); if (ok && i + 1 < segs.length) await wait(90); i++; }
     else {
       let j = i; while (j + 1 < segs.length && mode[j + 1] === 'tts') j++;

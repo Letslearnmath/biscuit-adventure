@@ -78,9 +78,13 @@ idle.blocked = () => (game.busy && !game.inPuzzle) || isSpeaking() || !stage.par
 onFlagChange(refreshScene);
 
 // ---- title screen: the first tap unlocks audio and speech (needed on iPad) ----
-let started = false;
+// A press that began on the settings icon (or inside the parent menu) is never a "tap to play":
+// after a 3-second hold the menu covers the icon, so the release lands somewhere else.
+let started = false, pressOnMenu = false;
+const onMenu = (t) => !!(t && t.closest && (t.closest('#gear') || t.closest('#parent')));
+document.addEventListener('pointerdown', (e) => { pressOnMenu = onMenu(e.target) || !stage.parent.hidden; }, true);
 function start(e) {
-  if (started || (e.target.closest && (e.target.closest('#gear') || e.target.closest('#parent')))) return;
+  if (started || pressOnMenu || !stage.parent.hidden || onMenu(e.target)) return;
   started = true;
   unlockAudio();
   unlockSpeech();

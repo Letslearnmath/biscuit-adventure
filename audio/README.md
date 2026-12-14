@@ -10,3 +10,10 @@ text-to-speech. No code changes are needed.
 
 The letter sounds are the most valuable to record first: tablets' built-in
 voices cannot say isolated sounds like /b/ or /sh/ cleanly.
+
+## Silence at the start and end of clips
+
+You do not need to trim clips by hand. The game measures the quiet lead-in and
+tail of every clip and skips them, so a sentence built from several clips
+("The" + "fig" + "costs" + "48" + "cents!") plays without long gaps. Pauses in
+the middle of a clip are kept.

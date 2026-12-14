@@ -646,3 +646,9 @@ Open risks to check on real tablets:
   icon. Dialogue never used a pronoun for her, so no lines changed.
 - 2026-12-14 — Long-vowel clips renamed from `ph_A`…`ph_U` to `ph_long_a`…
   `ph_long_u` so they cannot collide with the short vowels `ph_a`…`ph_u`.
+- 2026-12-14 — Recorded clips now play through Web Audio with the silence at
+  each end skipped (measured per clip, files untouched), so lines stitched from
+  several clips flow: 45 ms between clips, 190 ms after , . ! ?. Falls back to
+  the plain audio element if a clip cannot be decoded. Fixed: releasing a long
+  press on the settings icon no longer starts the game from the title screen.
+  Removed the grass tuft in front of the signpost.
