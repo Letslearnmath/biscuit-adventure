@@ -11,7 +11,10 @@ export function allLines() { return LINES; }
 export const L = (id) => ({ id, text: LINES[id] ? LINES[id][1] : id });
 export const Wd = (w, suffix = '', capital = false) => ({ id: `word_${w}`, text: w + suffix, show: (capital ? w[0].toUpperCase() + w.slice(1) : w) + suffix });
 export const Nm = (n, suffix = '') => ({ id: `num_${n}`, text: String(n) + suffix });
-export const Ph = (p) => ({ id: `ph_${p}`, text: PHONEMES[p] || p, show: p, synth: SYNTH_PHONEMES.has(p) ? p : undefined });
+// Long vowels are written as capitals in the word bank ("c A k" = cake). Their clips are named
+// ph_long_a ... ph_long_u, because ph_A.mp3 and ph_a.mp3 would be the same file on most computers.
+export const phId = (p) => (/^[AEIOU]$/.test(p) ? `ph_long_${p.toLowerCase()}` : `ph_${p}`);
+export const Ph = (p) => ({ id: phId(p), text: PHONEMES[p] || p, show: p.toLowerCase(), synth: SYNTH_PHONEMES.has(p) ? p : undefined });
 
 /** say('line_id') · say(['id1','id2']) · say({who, segs}). Resolves false if interrupted. */
 export async function say(what, opts) {

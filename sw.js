@@ -2,7 +2,7 @@
 // Strategy: pre-cache the whole app on install, then serve from cache first
 // and refresh each file in the background (updates show on the next launch).
 // When you add a new file (scene, puzzle, data), add it to SHELL and bump VERSION.
-const VERSION = 'v6-garden';
+const VERSION = 'v8-long-vowels';
 const CACHE = 'biscuit-' + VERSION;
 const SHELL = [
   './',

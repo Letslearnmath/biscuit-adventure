@@ -59,9 +59,10 @@ for (let n = 0; n <= 100; n++) add(`num_${n}.mp3`, 'biscuit', 'number', String(n
 
 // 4. Letter sounds
 const hint = { a: 'short a, as in cat', e: 'short e, as in hen', i: 'short i, as in pig', o: 'short o, as in dog', u: 'short u, as in sun',
-  A: 'long a (the letter name), as in cake', E: 'long e (the letter name)', I: 'long i (the letter name), as in bike', O: 'long o (the letter name), as in rope', U: 'long u (the letter name), as in cube',
+  A: 'say the letter name "ay", as in cake', E: 'say the letter name "ee" (not used by any word yet)', I: 'say the letter name "eye", as in bike', O: 'say the letter name "oh", as in rope', U: 'say the letter name "you", as in cube',
   sh: 'as in ship', ch: 'as in chip', th: 'as in moth', ll: 'as in shell', ck: 'as in chick', ar: 'as in star', c: 'hard c, as in cat', x: 'ks, as in fox' };
-for (const p of Object.keys(PHONEMES)) add(`ph_${p}.mp3`, 'biscuit', 'letter sound', `/${p}/`, `just the sound, no "uh": ${hint[p] || `as in the start of a word with ${p}`}; also used by Clementine`);
+const phFile = (p) => (/^[AEIOU]$/.test(p) ? `ph_long_${p.toLowerCase()}` : `ph_${p}`);   // same rule as engine/dialogue.js
+for (const p of Object.keys(PHONEMES)) add(`${phFile(p)}.mp3`, 'biscuit', 'letter sound', /^[AEIOU]$/.test(p) ? `long ${p.toLowerCase()}` : `/${p}/`, /^[AEIOU]$/.test(p) ? `${hint[p]}; used in Station Signs, 2nd grade` : `just the sound, no "uh": ${hint[p] || `as in the start of a word with ${p}`}; also used by Clementine`);
 
 // 5. Clementine's own copies (optional): Signal Light is spoken by her
 [...clemWords].sort().forEach((w) => add(`clementine/word_${w}.mp3`, 'clementine', 'word (optional)', w, 'Signal Light; falls back to the Biscuit clip'));

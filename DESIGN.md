@@ -33,7 +33,7 @@ Design pillars:
 
 | Character | Species / role | Look | Personality and voice notes |
 |---|---|---|---|
-| **Biscuit** (hero) | Ginger kitten, explorer | White-tipped tail, one white sock paw (front left), slightly too-big green explorer hat that slips over one eye | Curious, cheerful, a little clumsy, loves puns. Says "Meow-tastic!" when something goes right |
+| **Biscuit** (hero) | Ginger kitten, explorer | White-tipped tail, one white sock paw (front left), slightly too-big green explorer hat with a white daisy on the front | Curious, cheerful, a little clumsy, loves puns. Says "Meow-tastic!" when something goes right |
 | **Rolly** | Little red wagon = the inventory | Red wagon, cream wheels, rope handle. **No face** — it is an object Biscuit talks to, which keeps it distinct from vehicle mascots | Silent; wheels squeak, rattles when an item is added |
 | **Pip** | Pangolin, postmaster | Rounded overlapping scales in warm brown, blue postal cap, satchel | Tidy, flustered, curls into a ball when overwhelmed |
 | **Captain Clementine** | Capybara, lighthouse keeper | Stout, calm, yellow rain hat, striped scarf | Unflappable, slow and warm, nautical sayings |
@@ -462,6 +462,9 @@ an outer `<g>`.
   download; `voice-lines.csv` is a snapshot. Single words, numbers and letter
   sounds default to Biscuit's voice; a clip in a character folder
   (`audio/clementine/word_bug.mp3`) is used when that character says it.
+- **Long vowels** (capital letters in the word bank) use the IDs `ph_long_a` …
+  `ph_long_u`, never `ph_A`: file names must not differ only by letter case,
+  because Mac and Windows drives treat those as one file.
 - **Letter sounds** have IDs `ph_s`, `ph_sh`, … and are produced, in order of
   preference, by (1) a recording `audio/ph_<sound>.mp3`; (2) a sound
   synthesized in the browser for the ones text-to-speech cannot say: the
@@ -599,7 +602,7 @@ Rules learned from testing:
 - Unbuilt exits must show the "More coming soon!" card, never just a line.
 - Text handed to text-to-speech must always be a readable word or syllable.
 - Scenes where Biscuit rides instead of walking have no `entries`; use
-  `game.biscuit || game.actors.biscuit` for his reactions there.
+  `game.biscuit || game.actors.biscuit` for her reactions there.
 
 Open risks to check on real tablets:
 
@@ -638,3 +641,8 @@ Open risks to check on real tablets:
   Station; Track Builder, Station Signs), the Night Garden (Fennimore; Glow
   Flowers) and a first version of the festival finale. Added the voice-line
   list (voice-list.html, voice-lines.csv) and per-character clip folders.
+- 2026-12-13 — Biscuit is a girl (her recorded voice is bubbly and sweet). Her
+  look is unchanged except for a white daisy on the hat, also added to the app
+  icon. Dialogue never used a pronoun for her, so no lines changed.
+- 2026-12-14 — Long-vowel clips renamed from `ph_A`…`ph_U` to `ph_long_a`…
+  `ph_long_u` so they cannot collide with the short vowels `ph_a`…`ph_u`.

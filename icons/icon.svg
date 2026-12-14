@@ -12,6 +12,7 @@
       <ellipse cx="0" cy="-90" rx="186" ry="38" fill="#4f9d52"/>
       <path d="M-112-98q-6-134 112-134q118 0 112 134z" fill="#62b865"/>
       <path d="M-112-108q112 24 224 0" fill="none" stroke="#2f6b3a" stroke-width="24"/>
+      <g transform="translate(18,-176) scale(3.6)"><ellipse cx="0" cy="-9" rx="5.500" ry="8" transform="rotate(0)" fill="#fffaf0" stroke="#5a3a22" stroke-width="2.6" stroke-linejoin="round"/><ellipse cx="0" cy="-9" rx="5.500" ry="8" transform="rotate(72)" fill="#fffaf0" stroke="#5a3a22" stroke-width="2.6" stroke-linejoin="round"/><ellipse cx="0" cy="-9" rx="5.500" ry="8" transform="rotate(144)" fill="#fffaf0" stroke="#5a3a22" stroke-width="2.6" stroke-linejoin="round"/><ellipse cx="0" cy="-9" rx="5.500" ry="8" transform="rotate(216)" fill="#fffaf0" stroke="#5a3a22" stroke-width="2.6" stroke-linejoin="round"/><ellipse cx="0" cy="-9" rx="5.500" ry="8" transform="rotate(288)" fill="#fffaf0" stroke="#5a3a22" stroke-width="2.6" stroke-linejoin="round"/><circle r="5.500" fill="#ffd54a" stroke="#5a3a22" stroke-width="2.6"/></g>
     </g>
     <path d="M-150-70l6-104 84 60z" fill="#f0913a"/><path d="M150-70l-6-104-84 60z" fill="#f0913a"/>
   </g>

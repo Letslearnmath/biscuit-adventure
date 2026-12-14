@@ -69,6 +69,6 @@ export const PHONEMES = {
   n: 'nuh', p: 'puh', r: 'ruh', s: 'suh', t: 'tuh', v: 'vuh', w: 'wuh', x: 'kuh suh', y: 'yuh', z: 'zuh',
   a: 'ah', e: 'eh', i: 'ih', o: 'ah', u: 'uh',
   sh: 'shuh', ch: 'chuh', th: 'thuh', ll: 'luh', ck: 'kuh', ar: 'are',
-  A: 'A', E: 'E', I: 'I', O: 'O', U: 'U',   // long vowels: the letter's name
+  A: 'A', E: 'E', I: 'I', O: 'O', U: 'U',   // long vowels: the letter's name (clips: ph_long_a.mp3 ...)
 };
 export const SYNTH_PHONEMES = new Set(['s', 'sh', 'f', 'th', 'x', 'a', 'i']);

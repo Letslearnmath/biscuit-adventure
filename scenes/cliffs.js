@@ -128,7 +128,7 @@ const cliffsArt = () => `${DEFS}
     <path d="M786 507l11 3-11 4z" fill="#f6b23c" ${st} stroke-width="2"/><circle cx="780" cy="506" r="1.800" fill="${O}"/>
     <g id="gull-wing"><path d="M752 516q10-14 24-2q-12 8-24 2z" fill="#b9c2cc" ${st} stroke-width="3"/></g>
     <path d="M760 530v8M768 530v8" stroke="#f6b23c" stroke-width="3" stroke-linecap="round"/>
-    <g id="gull-hat" style="display:none"><ellipse cx="764" cy="548" rx="26" ry="6" fill="#4f9d52" ${st} stroke-width="3"/><path d="M748 548q0-18 16-18q16 0 16 18z" fill="#62b865" ${st} stroke-width="3"/></g></g>
+    <g id="gull-hat" style="display:none"><ellipse cx="764" cy="548" rx="26" ry="6" fill="#4f9d52" ${st} stroke-width="3"/><path d="M748 548q0-18 16-18q16 0 16 18z" fill="#62b865" ${st} stroke-width="3"/><circle cx="766" cy="539" r="5" fill="#fffaf0" stroke="${O}" stroke-width="2"/><circle cx="766" cy="539" r="2" fill="#ffd54a"/></g></g>
   <g id="crab"><path d="M840 640l-12 8M842 646l-10 12M880 640l12 8M878 646l10 12" stroke="${O}" stroke-width="4" stroke-linecap="round"/>
     <path d="M838 630q-12-6-8-18q8 0 8 8q4-6 8-2q0 8-4 12zM882 630q12-6 8-18q-8 0-8 8q-4-6-8-2q0 8 4 12z" fill="#e2473b" ${st} stroke-width="3"/>
     <ellipse cx="860" cy="638" rx="24" ry="16" fill="#e2473b" ${st} stroke-width="3"/>

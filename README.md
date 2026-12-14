@@ -84,7 +84,7 @@ site for a version that is always up to date, with a CSV download.
 | Story and instruction lines | `pip_intro_01.mp3`, `ms_intro.mp3` | `/data/dialogue/*.js` |
 | Words inside generated lines | `word_bug.mp3` | `/data/words.js` |
 | Numbers | `num_1.mp3` … `num_100.mp3` | — |
-| Letter sounds | `ph_b.mp3`, `ph_sh.mp3`, `ph_a.mp3` | `PHONEMES` in `/data/words.js` |
+| Letter sounds | `ph_b.mp3`, `ph_sh.mp3`, `ph_a.mp3` (short a), `ph_long_a.mp3` (long a) | `voice-lines.csv` |
 
 Record the **letter sounds first**. Built-in voices cannot say isolated sounds
 (they spell "sss" out as "S, S, S"), so until recordings exist the game makes
@@ -185,7 +185,7 @@ logic), its puzzle modules and a dialogue file; register them in
 - After both puzzles Pip gives the Coast Map; drag it from the wagon onto the
   signpost in the square.
 - Surprises: weathervane, mailbox, fountain, flowerpot (square); hanging lamp,
-  bell, stamp (post office); window cat, bird, tulips (street); Biscuit himself.
+  bell, stamp (post office); window cat, bird, tulips (street); Biscuit herself.
 - Leave it alone for 15 seconds: the next thing to tap glows.
 - Try each grade level in the grown-ups' menu.
 - Add to home screen, switch on airplane mode, and play again.
