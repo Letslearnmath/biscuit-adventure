@@ -23,6 +23,7 @@ import meadowLines from '../data/dialogue/meadow.js';
 import underLines from '../data/dialogue/under.js';
 import gardenLines from '../data/dialogue/garden.js';
 import { title } from '../scenes/title.js';
+import { intro } from '../scenes/intro.js';
 import villageScenes from '../scenes/village.js';
 import cliffsScenes from '../scenes/cliffs.js';
 import skyScenes from '../scenes/sky.js';
@@ -50,7 +51,7 @@ registerLines(skyLines);
 registerLines(meadowLines);
 registerLines(underLines);
 registerLines(gardenLines);
-registerScenes({ title, ...villageScenes, ...cliffsScenes, ...skyScenes, ...meadowScenes, ...underScenes, ...gardenScenes });
+registerScenes({ title, intro, ...villageScenes, ...cliffsScenes, ...skyScenes, ...meadowScenes, ...underScenes, ...gardenScenes });
 registerPuzzles([mailSort, houseNumbers, stairSteps, signalLight, sandbagBalance, cloudMap, openSign, recipeCards, makeChange, beeCount, trackBuilder, stationSigns, glowFlowers]);
 
 // ---- game context ----
@@ -92,7 +93,9 @@ function start(e) {
   if (game.biscuit === null && game.actors.biscuit) game.actors.biscuit.react('dance');
   game.run(async () => {
     await new Promise((r) => setTimeout(r, 500));
-    await gotoScene(game.state.scene || 'square', 'title');
+    // a brand-new game opens with the story of why Biscuit sets out
+    const fresh = !game.flags.introSeen && !game.flags.introDone;
+    await gotoScene(fresh ? 'intro' : game.state.scene || 'square', 'title');
   });
 }
 stage.root.addEventListener('click', start);

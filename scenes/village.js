@@ -234,7 +234,10 @@ const square = {
   async onEnter(game) {
     if (flag('introDone')) return;
     game.biscuit.react('wave');
-    await game.say(['biscuit_intro_01', 'biscuit_intro_02', 'biscuit_intro_03']);
+    if (!flag('introSeen')) await game.say('biscuit_intro_01');
+    await game.say('biscuit_intro_02');
+    await game.rollRolly();                 // "Let's roll, Rolly!" -> the wagon squeaks and wiggles
+    await game.say('biscuit_intro_03');
     setFlag('introDone');
   },
 };

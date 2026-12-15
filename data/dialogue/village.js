@@ -1,6 +1,13 @@
 // Maple Hollow Village dialogue. Format: id: [speaker, text].
 export default {
   // ---- story ----
+  // ---- the opening story (scenes/intro.js) ----
+  intro_narr_01: ['narrator', 'Last night, a big windstorm blew through Maple Hollow. Whoosh!'],
+  intro_narr_02: ['narrator', "In the morning, a glowing letter floated down to Biscuit's door."],
+  fenn_letter_01: ['fennimore', 'Dear Biscuit. Tonight is the Lantern Festival in the Night Garden!'],
+  fenn_letter_02: ['fennimore', 'But the storm made trouble for all our friends. Will you help them, and bring everyone to the festival?'],
+  biscuit_intro_go: ['biscuit', "I'm on my way, Fennimore! Meow-tastic!"],
+  // biscuit_intro_01 is only spoken if the opening story was not seen (the letter says it otherwise)
   biscuit_intro_01: ['biscuit', 'Tonight is the Lantern Festival in the Night Garden!'],
   biscuit_intro_02: ['biscuit', "It's my job to make sure everyone can come. Let's roll, Rolly!"],
   biscuit_intro_03: ['biscuit', 'First we need the Coast Map. Pip the postmaster has it. Tap the post office door!'],

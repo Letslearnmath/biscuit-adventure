@@ -2,7 +2,7 @@
 // Strategy: pre-cache the whole app on install, then serve from cache first
 // and refresh each file in the background (updates show on the next launch).
 // When you add a new file (scene, puzzle, data), add it to SHELL and bump VERSION.
-const VERSION = 'v10-clip-trim-2';
+const VERSION = 'v11-intro';
 const CACHE = 'biscuit-' + VERSION;
 const SHELL = [
   './',
@@ -68,6 +68,7 @@ const SHELL = [
   'puzzles/trackBuilder.js',
   'scenes/cliffs.js',
   'scenes/garden.js',
+  'scenes/intro.js',
   'scenes/meadow.js',
   'scenes/parts.js',
   'scenes/sky.js',

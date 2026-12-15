@@ -9,7 +9,7 @@
 // Art may contain <g id="slot-biscuit"> / other slots to control layering.
 import { game } from './game.js';
 import { stage } from './stage.js';
-import { el, S, clamp } from './svg.js';
+import { el, S, clamp, tween } from './svg.js';
 import { createPuppet } from './puppet.js';
 import { mountHotspots, unmountHotspots, refreshHotspots, showGlow } from './hotspots.js';
 import { wipe } from './transitions.js';
@@ -18,6 +18,7 @@ import { idle } from './idle.js';
 import { saveState } from './save.js';
 import { stopSpeech, setVoice } from './speech.js';
 import { sfx } from './sfx.js';
+import { wiggleWagon } from './inventory.js';
 import { BISCUIT, ROLLY } from '../characters/biscuit.js';
 
 const defs = {};
@@ -70,11 +71,12 @@ export async function gotoScene(id, from = cur ? cur.id : null) {
     const s = def.scale || 0.8;
     const rolly = S(ROLLY, {}, slot);
     const b = createPuppet(BISCUIT, slot).setPos(x, def.ground, s).face(dir);
-    let rx = x - dir * 86 * s;
-    const placeRolly = (d) => rolly.setAttribute('transform', `translate(${rx.toFixed(1)},${def.ground}) scale(${s * d},${s})`);
+    let rx = x - dir * 86 * s, nudge = 0, hopY = 0;
+    const placeRolly = (d) => rolly.setAttribute('transform', `translate(${(rx + nudge).toFixed(1)},${(def.ground + hopY).toFixed(1)}) scale(${s * d},${s})`);
     placeRolly(dir);
     b.follow = (px, d) => { rx += (px - d * 86 * s - rx) * 0.18; placeRolly(d); };
     b.node.addEventListener('pointerdown', () => { sfx('boing'); b.react('bounce'); });
+    b.rollRolly = (ms) => tween(ms, (t) => { nudge = Math.sin(t * Math.PI * 2) * 16 * s; hopY = -Math.abs(Math.sin(t * Math.PI * 4)) * 5 * s; placeRolly(b.dir); }, (t) => t);
     game.biscuit = game.talkers.biscuit = b;
     puppets.push(b);
     bx = x; by = def.ground - 70;
@@ -90,6 +92,12 @@ export async function gotoScene(id, from = cur ? cur.id : null) {
   await wipe(true, bx, by);
   if (def.onEnter) await def.onEnter(game, from);
 }
+
+/** Rolly squeaks and rolls back and forth a little: the small wagon behind Biscuit and the wagon bar together. */
+game.rollRolly = async () => {
+  sfx('squeak'); setTimeout(() => sfx('squeak'), 380);
+  await Promise.all([game.biscuit && game.biscuit.rollRolly ? game.biscuit.rollRolly(800) : null, wiggleWagon(800)]);
+};
 
 /** Idle hints for exploring: glow the next useful hotspot, then a spoken nudge. */
 export function armIdle() {

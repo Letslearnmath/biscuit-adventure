@@ -660,3 +660,10 @@ Open risks to check on real tablets:
   line, a parent-menu switch (Skip silence / Play in full), and a remembered
   list of ids that have recordings so slow downloads are waited for (3.5 s)
   instead of falling back to text-to-speech after 0.45 s.
+- 2026-12-14 (evening) — Opening story added (`scenes/intro.js`): windstorm at
+  night, a glowing letter from Fennimore in the morning, Biscuit sets off with
+  Rolly. Plays once on a brand-new game (flag `introSeen`; saves that already
+  have `introDone` skip it); bottom-right button skips. New lines:
+  `intro_narr_01/02` (narrator), `fenn_letter_01/02`, `biscuit_intro_go`.
+  `biscuit_intro_01` is now only spoken if the story was not seen. After
+  "Let's roll, Rolly!" the wagon squeaks and wiggles (`game.rollRolly()`).

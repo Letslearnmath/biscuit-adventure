@@ -90,4 +90,9 @@ export function removeItem(id) {
   renderInventory();
 }
 
+/** The wagon bar rolls a little to the right and back, with a tiny bump. */
+export function wiggleWagon(ms = 800) {
+  if (!wagon) return Promise.resolve();
+  return tween(ms, (t) => wagon.setAttribute('transform', `translate(${WX + Math.sin(t * Math.PI * 2) * 14},${WY - Math.abs(Math.sin(t * Math.PI * 4)) * 4})`), (t) => t);
+}
 export function showWagon(on) { if (wagon) wagon.style.display = on ? '' : 'none'; }
