@@ -12,8 +12,6 @@ export function unlockAudio() {
   }
   if (ctx.state !== 'running') ctx.resume();
 }
-/** The shared audio context (null until the first tap). Recorded voice clips play through it too. */
-export const audioCtx = () => ctx;
 export function setSfxVolume(v) { vol = v; if (master) master.gain.value = v; }
 
 function tone(f, at, dur, { type = 'sine', to = 0, gain = 0.22 } = {}) {

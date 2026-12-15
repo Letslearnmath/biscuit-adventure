@@ -652,3 +652,11 @@ Open risks to check on real tablets:
   the plain audio element if a clip cannot be decoded. Fixed: releasing a long
   press on the settings icon no longer starts the game from the title screen.
   Removed the grass tuft in front of the signpost.
+- 2026-12-14 (later) — Clip playback went back to the plain audio element
+  (Web Audio playback left some recordings silent on the owner's device). The
+  silence at each end is still skipped: each clip is measured once off-screen
+  and the element seeks to the start of the sound and stops at its end. A clip
+  that cannot be measured plays in full. Added a 260 ms beat after a trimmed
+  line, a parent-menu switch (Skip silence / Play in full), and a remembered
+  list of ids that have recordings so slow downloads are waited for (3.5 s)
+  instead of falling back to text-to-speech after 0.45 s.

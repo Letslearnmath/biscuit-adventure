@@ -12,6 +12,7 @@ export function applySettings() {
   const s = game.state.settings;
   speechSettings.captions = s.captions;
   speechSettings.volume = s.volume;
+  speechSettings.trim = s.trim !== false;
   setSfxVolume(s.volume);
   stage.captions.classList.toggle('off', !s.captions);
 }
@@ -25,8 +26,12 @@ export function openParentMenu() {
       <h1>Grown-ups' menu</h1>
       <h2>Grade level</h2>
       <div class="row">${TIERS.map(([n, name]) => `<button data-tier="${n}" class="${st.tier === n ? 'sel' : ''}">${name}</button>`).join('')}</div>
-      <h2>Captions</h2>
-      <div class="row"><button data-cap="1" class="${st.settings.captions ? 'sel' : ''}">On</button><button data-cap="0" class="${st.settings.captions ? '' : 'sel'}">Off</button></div>
+      <div class="cols">
+        <div><h2>Captions</h2>
+          <div class="row"><button data-cap="1" class="${st.settings.captions ? 'sel' : ''}">On</button><button data-cap="0" class="${st.settings.captions ? '' : 'sel'}">Off</button></div></div>
+        <div><h2>Recorded voices</h2>
+          <div class="row"><button data-trim="1" class="${st.settings.trim !== false ? 'sel' : ''}">Skip silence</button><button data-trim="0" class="${st.settings.trim !== false ? '' : 'sel'}">Play in full</button></div></div>
+      </div>
       <h2>Volume</h2>
       <div class="row"><input type="range" min="0" max="1" step="0.05" value="${st.settings.volume}" data-vol></div>
       <h2>Jump to an area</h2>
@@ -43,6 +48,7 @@ export function openParentMenu() {
     if (!b) return;
     if (b.dataset.tier) { st.tier = +b.dataset.tier; }
     else if (b.dataset.cap) { st.settings.captions = b.dataset.cap === '1'; }
+    else if (b.dataset.trim) { st.settings.trim = b.dataset.trim === '1'; }
     else if (b.dataset.area) {
       const a = AREAS[+b.dataset.area];
       st.scene = a.scene; Object.assign(st.flags, a.flags || {});

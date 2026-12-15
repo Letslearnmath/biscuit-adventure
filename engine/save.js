@@ -2,7 +2,7 @@
 const KEY = 'biscuit-lantern-festival-v1';
 
 export function freshState() {
-  return { v: 1, tier: 1, scene: 'square', flags: {}, inv: [], steps: {}, settings: { captions: true, volume: 0.8 } };
+  return { v: 1, tier: 1, scene: 'square', flags: {}, inv: [], steps: {}, settings: { captions: true, volume: 0.8, trim: true } };
 }
 
 export function loadState() {

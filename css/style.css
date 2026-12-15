@@ -102,6 +102,7 @@ body.paused * { animation-play-state: paused !important; }
 .pm button:disabled { opacity: .4; }
 .pm input[type=range] { flex: 1; height: 3em; }
 .pm .close { float: right; }
+.pm .cols { display: flex; gap: 2.5em; }
 .pm small { display: block; margin-top: .8em; opacity: .7; }
 
 /* ---------- rotate prompt (touch devices held upright) ---------- */

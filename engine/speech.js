@@ -2,9 +2,9 @@
 // otherwise the Web Speech API. Also drives the word-highlighted captions.
 import { stage } from './stage.js';
 import { wait } from './svg.js';
-import { phoneme, canSynthPhoneme, audioCtx } from './sfx.js';
+import { phoneme, canSynthPhoneme } from './sfx.js';
 
-export const speechSettings = { captions: true, volume: 0.8 };
+export const speechSettings = { captions: true, volume: 0.8, trim: true };
 const hooks = { talk() {} };            // (who, on) -> start/stop a puppet's mouth
 export function onTalk(fn) { hooks.talk = fn; }
 
@@ -46,57 +46,72 @@ export function unlockSpeech() {
 const found = new Map();
 const fetchClip = (url) => fetch(url)
   .then((r) => (r.ok && !/text\/html/.test(r.headers.get('content-type') || '') ? r.blob() : null))
-  .then((b) => (b && b.size > 200 ? { url: URL.createObjectURL(b), blob: b } : null))
+  .then((b) => { if (!b || b.size <= 200) return null; const clip = { url: URL.createObjectURL(b), trim: null }; clip.measured = measureClip(clip, b); return clip; })
   .catch(() => null);
+// Ids that had a recording last time. For these the game waits longer for the file to arrive
+// (a slow connection, or the first load after an update) instead of giving up after half a second.
+const KNOWN_KEY = 'biscuit-clips-v1';
+let known = new Set(), knownTimer = null;
+try { known = new Set(JSON.parse(localStorage.getItem(KNOWN_KEY) || '[]')); } catch (e) { /* ignore */ }
+function remember(id, clip) {
+  if (!!clip === known.has(id)) return;
+  if (clip) known.add(id); else known.delete(id);
+  clearTimeout(knownTimer);
+  knownTimer = setTimeout(() => { try { localStorage.setItem(KNOWN_KEY, JSON.stringify([...known])); } catch (e) { /* ignore */ } }, 1500);
+}
 function probe(id, who) {
   const own = who && who !== 'biscuit' && /^(word|num|ph)_/.test(id);
   const key = own ? `${who}/${id}` : id;
   if (!found.has(key)) found.set(key, own ? fetchClip(`audio/${who}/${id}.mp3`).then((u) => u || probe(id)) : fetchClip(`audio/${id}.mp3`));
   return found.get(key);
 }
+function lookup(id, who) {
+  const p = probe(id, who);
+  p.then((clip) => remember(id, clip));
+  return Promise.race([p, wait(known.has(id) ? 3500 : 450).then(() => null)]);
+}
 
 // ---- recorded audio: skip the silence at each end ----
 // Voice generators leave a little silence before and after every clip. In a line stitched from
 // several clips ("The" + "fig" + "costs" + "48" + "cents!") those silences add up to long gaps.
-// Each clip is decoded once, the quiet lead-in and tail are measured, and only the part with
-// sound in it is played. Nothing is cut out of the middle and the files are not changed.
-const TRIM = { lead: 0.02, tail: 0.07, floor: 0.012, rel: 0.05, gap: 45, pause: 190 };  // seconds, levels, ms
-const BUF_KEEP = 40;                    // decoded clips kept in memory (older ones are decoded again when needed)
-const bufOrder = [];
+// Each clip is measured once (decoded off-screen, then thrown away) and playback starts and stops
+// at the measured points. Playback itself is the same plain audio element as always, and if a clip
+// cannot be measured it simply plays from start to finish. The files are never changed.
+const TRIM = { lead: 0.04, tail: 0.09, floor: 0.012, rel: 0.05, gap: 60, pause: 220, after: 260 };  // seconds, levels, ms
 function measure(buf) {
   const sr = buf.sampleRate, win = Math.max(1, Math.round(sr * 0.01)), n = Math.floor(buf.length / win);
-  if (n < 3) return [0, buf.duration];
+  if (n < 3) return null;
   const level = new Float32Array(n);
   for (let c = 0; c < buf.numberOfChannels; c++) {
     const d = buf.getChannelData(c);
-    for (let w = 0; w < n; w++) { let s = 0; for (let i = w * win, e = i + win; i < e; i++) s += d[i] * d[i]; level[w] = Math.max(level[w], Math.sqrt(s / win)); }
+    for (let w = 0; w < n; w++) { let q = 0; for (let i = w * win, e = i + win; i < e; i++) q += d[i] * d[i]; level[w] = Math.max(level[w], Math.sqrt(q / win)); }
   }
   let peak = 0; for (let w = 0; w < n; w++) peak = Math.max(peak, level[w]);
   const th = Math.max(TRIM.floor, peak * TRIM.rel);
   let a = 0, b = n - 1;
   while (a < n && level[a] < th) a++;
   while (b > a && level[b] < th) b--;
-  if (a >= n) return [0, buf.duration];           // silent clip: leave it alone
-  return [Math.max(0, a * win / sr - TRIM.lead), Math.min(buf.duration, (b + 1) * win / sr + TRIM.tail)];
+  if (a >= n) return null;                         // silent clip: leave it alone
+  const t0 = Math.max(0, a * win / sr - TRIM.lead), t1 = Math.min(buf.duration, (b + 1) * win / sr + TRIM.tail);
+  return t1 - t0 > 0.05 ? [t0, t1, buf.duration] : null;
 }
-function decode(ac, bytes) {
-  return new Promise((res, rej) => { const p = ac.decodeAudioData(bytes, res, rej); if (p && p.catch) p.catch(rej); });
-}
-/** Decoded audio for a clip (or null: then the plain audio element plays the whole file). */
-function ready(clip) {
-  const ac = audioCtx();
-  if (!clip || !ac || ac.state !== 'running' || clip.bad) return Promise.resolve(null);
-  if (clip.buf) return Promise.resolve(clip.buf);
-  if (!clip.loading) {
-    clip.loading = clip.blob.arrayBuffer().then((bytes) => decode(ac, bytes)).then((buf) => {
-      if (!clip.trim) clip.trim = measure(buf);
-      clip.buf = buf; clip.loading = null;
-      bufOrder.push(clip);
-      while (bufOrder.length > BUF_KEEP) bufOrder.shift().buf = null;
-      return buf;
-    }).catch(() => { clip.bad = true; clip.loading = null; return null; });
-  }
-  return clip.loading;
+let offline;
+function measureClip(clip, blob) {
+  return new Promise((res) => {
+    const done = () => res(clip);
+    try {
+      const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      if (!OAC) return done();
+      offline = offline || new OAC(1, 1, 44100);
+      const got = (bytes) => {
+        const ok = (buf) => { try { clip.trim = measure(buf); } catch (e) { /* ignore */ } done(); };
+        try { const p = offline.decodeAudioData(bytes, ok, done); if (p && p.catch) p.catch(done); } catch (e) { done(); }
+      };
+      if (blob.arrayBuffer) blob.arrayBuffer().then(got, done);
+      else { const fr = new FileReader(); fr.onload = () => got(fr.result); fr.onerror = done; fr.readAsArrayBuffer(blob); }
+      setTimeout(done, 4000);
+    } catch (e) { done(); }
+  });
 }
 
 // ---- captions ----
@@ -183,32 +198,24 @@ function tts(who, text, toks, from, to) {
 
 // ---- output: recorded clip ----
 function playClip(clip, toks, from, to) {
-  const ac = audioCtx(), url = clip.url;
-  if (clip.buf && ac && ac.state === 'running') {
-    return new Promise((res) => {
-      const [t0, t1] = clip.trim, dur = Math.max(0.03, t1 - t0);
-      const src = ac.createBufferSource(), g = ac.createGain();
-      src.buffer = clip.buf; g.gain.value = speechSettings.volume;
-      src.connect(g); g.connect(ac.destination);
-      let done = false;
-      const unsched = schedule(toks, from, to, dur * 1000);
-      const finish = (ok) => { if (done) return; done = true; clearTimeout(dog); unsched(); src.onended = null; cancelCurrent = null; res(ok); };
-      const dog = setTimeout(() => finish(true), dur * 1000 + 400);   // in case "ended" never fires
-      cancelCurrent = () => { try { src.stop(); } catch (e) { /* not started */ } finish(false); };
-      src.onended = () => finish(true);
-      try { src.start(0, t0, dur); } catch (e) { finish(true); }
-    });
-  }
   return new Promise((res) => {
-    let done = false, unsched = null;
-    const finish = (ok) => { if (done) return; done = true; if (unsched) unsched(); audioEl.onended = audioEl.onerror = null; cancelCurrent = null; res(ok); };
+    const trim = speechSettings.trim ? clip.trim : null;
+    let done = false, unsched = null, watch = null;
+    const finish = (ok) => { if (done) return; done = true; clearInterval(watch); if (unsched) unsched(); audioEl.onended = audioEl.onerror = audioEl.onloadedmetadata = null; cancelCurrent = null; res(ok); };
     cancelCurrent = () => { audioEl.pause(); finish(false); };
-    audioEl.src = url; audioEl.volume = speechSettings.volume;
+    audioEl.src = clip.url; audioEl.volume = speechSettings.volume;
     const est = toks.slice(from, to).reduce((a, t) => a + t.ms, 0);
-    audioEl.onloadedmetadata = () => { if (unsched) unsched(); unsched = schedule(toks, from, to, isFinite(audioEl.duration) ? audioEl.duration * 1000 : est); };
+    audioEl.onloadedmetadata = () => {
+      if (done) return;
+      if (trim && trim[0] > 0.03) { try { audioEl.currentTime = trim[0]; } catch (e) { /* plays from the start */ } }
+      if (unsched) unsched();
+      unsched = schedule(toks, from, to, trim ? (trim[1] - trim[0]) * 1000 : isFinite(audioEl.duration) ? audioEl.duration * 1000 : est);
+    };
     audioEl.onended = () => finish(true);
     audioEl.onerror = () => finish(true);
     unsched = schedule(toks, from, to, est);
+    // stop at the end of the sound (only when there is real silence to skip)
+    if (trim && trim[2] - trim[1] > 0.06) watch = setInterval(() => { if (audioEl.currentTime >= trim[1]) { audioEl.pause(); finish(true); } }, 15);
     const p = audioEl.play(); if (p && p.catch) p.catch(() => finish(true));
   });
 }
@@ -248,12 +255,12 @@ export async function speak(who, segs, opts = {}) {
   if (!opts.noReplay) last = { who, segs };
   const toks = buildTokens(segs);
   renderCaption(toks);
-  const urls = await Promise.all(segs.map((s) => (s.id ? Promise.race([probe(s.id, who), wait(450).then(() => null)]) : null)));
-  await Promise.race([Promise.all(urls.map(ready)), wait(1500)]);   // decode this line's clips up front so they play back to back
+  const urls = await Promise.all(segs.map((s) => (s.id ? lookup(s.id, who) : null)));
+  if (speechSettings.trim) await Promise.race([Promise.all(urls.map((c) => c && c.measured)), wait(700)]);   // not measured in time: plays whole
   if (wasSpeaking) { wasSpeaking = false; await wait(70); }  // let cancel() settle before speaking again
   if (my !== token) return false;
   curWho = who; hooks.talk(who, true);
-  let ok = true;
+  let ok = true, trimmed = false;
   // Each segment plays as a recording, a synthesized letter sound, or text-to-speech.
   // Neighbouring text-to-speech segments are spoken together so sentences flow.
   const mode = segs.map((s, i) => (urls[i] ? 'clip' : s.synth && speechSettings.volume > 0 && canSynthPhoneme(s.synth) ? 'synth' : 'tts'));
@@ -263,7 +270,8 @@ export async function speak(who, segs, opts = {}) {
     if (mode[i] === 'clip') {
       ok = await playClip(urls[i], toks, from, to);
       // a short breath between clips; a longer one after a comma or the end of a sentence
-      if (ok && i + 1 < segs.length && urls[i].buf) await wait(/[.,!?]$/.test(String(segs[i].text).trim()) ? TRIM.pause : TRIM.gap);
+      trimmed = !!(speechSettings.trim && urls[i].trim);
+      if (ok && i + 1 < segs.length && trimmed) await wait(/[.,!?]$/.test(String(segs[i].text).trim()) ? TRIM.pause : TRIM.gap);
       i++;
     }
     else if (mode[i] === 'synth') { ok = await playSynth(segs[i].synth, toks, from); if (ok && i + 1 < segs.length) await wait(90); i++; }
@@ -274,6 +282,8 @@ export async function speak(who, segs, opts = {}) {
     }
   }
   if (my !== token) return false;
+  // a trimmed recording ends the instant the voice does: leave a short beat before whatever comes next
+  if (ok && trimmed && mode[segs.length - 1] === 'clip') { hooks.talk(who, false); await wait(TRIM.after); if (my !== token) return false; }
   hooks.talk(who, false); curWho = null;
   highlight(toks, -1);
   hideTimer = setTimeout(() => stage.captions.classList.remove('on'), 900);
