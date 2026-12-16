@@ -6,6 +6,7 @@ import { onFlagChange, flag, setFlag } from './quests.js';
 import { say } from './dialogue.js';
 import { registerLines } from './dialogue.js';
 import { onTalk, unlockSpeech, isSpeaking } from './speech.js';
+import { startPreload } from './preload.js';
 import { sfx, unlockAudio } from './sfx.js';
 import { registerScenes, gotoScene, refreshScene } from './scenes.js';
 import { registerPuzzles, runPuzzle } from './puzzles.js';
@@ -89,6 +90,7 @@ function start(e) {
   started = true;
   unlockAudio();
   unlockSpeech();
+  startPreload();   // download every recording in the background
   sfx('tada');
   if (game.biscuit === null && game.actors.biscuit) game.actors.biscuit.react('dance');
   game.run(async () => {

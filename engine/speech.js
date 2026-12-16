@@ -44,12 +44,21 @@ export function unlockSpeech() {
 // When another character says them (Clementine in Signal Light), a clip in
 // that character's folder is used if there is one: audio/clementine/word_bug.mp3.
 const found = new Map();
-const fetchClip = (url) => fetch(url)
-  .then((r) => (r.ok && !/text\/html/.test(r.headers.get('content-type') || '') ? r.blob() : null))
-  .then((b) => { if (!b || b.size <= 200) return null; const clip = { url: URL.createObjectURL(b), trim: null }; clip.measured = measureClip(clip, b); return clip; })
-  .catch(() => null);
-// Ids that had a recording last time. For these the game waits longer for the file to arrive
-// (a slow connection, or the first load after an update) instead of giving up after half a second.
+// Each lookup has two stages: `exists` settles as soon as the server answers (yes / no, usually
+// well under half a second), and `clip` settles once the whole file has downloaded. The game only
+// gives up quickly on the first stage, so a recording that exists is never swapped for the
+// computer voice just because the download was slow.
+const fetchClip = (url) => {
+  let netFail = false;
+  const resp = fetch(url)
+    .then((r) => (r.ok && !/text\/html/.test(r.headers.get('content-type') || '') ? r : null))
+    .catch(() => { netFail = true; return null; });
+  const clip = resp.then((r) => (r ? r.blob() : null))
+    .then((b) => { if (!b || b.size <= 200) return null; const c = { url: URL.createObjectURL(b), trim: null }; c.measured = measureClip(c, b); return c; })
+    .catch(() => { netFail = true; return null; });
+  return { exists: resp.then((r) => !!r), clip, failed: () => netFail };
+};
+// Ids that had a recording last time. For these the game waits longer for the server to answer.
 const KNOWN_KEY = 'biscuit-clips-v1';
 let known = new Set(), knownTimer = null;
 try { known = new Set(JSON.parse(localStorage.getItem(KNOWN_KEY) || '[]')); } catch (e) { /* ignore */ }
@@ -59,16 +68,32 @@ function remember(id, clip) {
   clearTimeout(knownTimer);
   knownTimer = setTimeout(() => { try { localStorage.setItem(KNOWN_KEY, JSON.stringify([...known])); } catch (e) { /* ignore */ } }, 1500);
 }
+/** The background downloader (preload.js) found a recording for this id. */
+export function noteRecording(id) { remember(id, true); }
 function probe(id, who) {
   const own = who && who !== 'biscuit' && /^(word|num|ph)_/.test(id);
   const key = own ? `${who}/${id}` : id;
-  if (!found.has(key)) found.set(key, own ? fetchClip(`audio/${who}/${id}.mp3`).then((u) => u || probe(id)) : fetchClip(`audio/${id}.mp3`));
+  if (!found.has(key)) {
+    let entry;
+    if (own) {
+      const mine = fetchClip(`audio/${who}/${id}.mp3`);
+      entry = {
+        exists: mine.exists.then((ok) => ok || probe(id).exists),
+        clip: mine.clip.then((c) => c || probe(id).clip),
+        failed: mine.failed,
+      };
+    } else entry = fetchClip(`audio/${id}.mp3`);
+    found.set(key, entry);
+    // a dropped connection is not remembered: the next time the line comes up it tries again
+    entry.clip.then((c) => { if (!c && entry.failed() && found.get(key) === entry) found.delete(key); });
+  }
   return found.get(key);
 }
 function lookup(id, who) {
   const p = probe(id, who);
-  p.then((clip) => remember(id, clip));
-  return Promise.race([p, wait(known.has(id) ? 3500 : 450).then(() => null)]);
+  p.clip.then((clip) => { if (clip || !p.failed()) remember(id, clip); });
+  return Promise.race([p.exists, wait(known.has(id) ? 4000 : 1500).then(() => false)])
+    .then((ok) => (ok ? Promise.race([p.clip, wait(8000).then(() => null)]) : null));
 }
 
 // ---- recorded audio: skip the silence at each end ----
